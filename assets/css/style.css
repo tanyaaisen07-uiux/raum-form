@@ -641,3 +641,46 @@ body.has-summary-bar .toast { bottom: 96px; }
   .proto { right: 12px; left: 12px; width: auto; bottom: 56px; }
 }
 .condition-sect .side-note { align-self: start; }
+
+/* ---------- PDP trust additions ---------- */
+.product { grid-template-columns: 3fr 2fr; gap: 56px; }
+@media (max-width: 1023px) { .product { grid-template-columns: 1fr; gap: 24px; } }
+.gallery__tabs { margin-bottom: 12px; }
+.gallery__tabs .chip { min-height: 36px; font-size: 13px; padding: 0 12px; gap: 6px; }
+@media (max-width: 1023px) { .gallery__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .gallery__tabs .chip { flex: none; min-height: 40px; } }
+.head-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.cond-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--border-input); background: #fff; font-size: 13px; cursor: pointer; }
+.cond-badge:hover { background: var(--sec-hover); border-color: var(--border-strong); }
+.secondary-actions { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.secondary-actions .link { font-size: 14px; }
+.report { border-top: 1px solid var(--border-strong); padding-top: 16px; margin-top: 4px; }
+.report details { border-bottom: 1px solid var(--border); }
+.report summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto 20px; gap: 12px; align-items: center; min-height: 48px; font-size: 15px; }
+.report summary::-webkit-details-marker { display: none; }
+.report summary .icon { width: 18px; height: 18px; transition: transform .2s; }
+.report details[open] summary .icon { transform: rotate(45deg); }
+.report__state { font-size: 12px; color: var(--text-2); }
+.report__body { padding: 0 0 16px; font-size: 14px; }
+.flaw-list li, .grade-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--border); }
+.flaw-list li:first-child, .grade-list li:first-child { border-top: 0; }
+.flaw-list .num, .grade-list .num { font-family: var(--f-head); font-weight: 600; }
+.flaw-list strong, .grade-list strong { font-weight: 500; }
+.grade-list li { grid-template-columns: 28px 1fr; font-size: 14px; padding: 10px 8px; }
+.grade-list li.is-current { background: var(--bg-2); outline: 1px solid var(--border-strong); }
+.drawings { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: start; }
+.drawing svg { width: 100%; height: auto; display: block; overflow: visible; }
+.drawing .shape { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.drawing .dim { stroke: var(--text-2); stroke-width: 1; marker-start: none; }
+.drawing text { font-family: var(--f-text); font-size: 12px; fill: var(--text); }
+.drawing text.sub { fill: var(--text-2); font-size: 11px; }
+.drawing .mark { cursor: pointer; }
+.drawing .mark circle { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.drawing .mark text { fill: #fff; font-size: 11px; font-weight: 500; }
+.drawing .mark:hover circle, .drawing .mark:focus circle { fill: var(--text); }
+.drawing .mark:focus { outline: none; }
+.drawing figcaption { text-align: center; margin-top: 4px; }
+.dims-list { align-self: center; }
+@media (max-width: 1023px) { .drawings { grid-template-columns: 1fr; gap: 16px; } .drawing svg { max-width: 340px; margin: 0 auto; } }
+.lightbox__stage { overflow: hidden; }
+.lightbox__stage img { cursor: zoom-in; transition: transform .25s ease; }
+.lightbox__stage img.is-zoomed { transform: scale(2.2); cursor: zoom-out; }
