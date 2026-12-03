@@ -1,0 +1,43 @@
+<!--
+title: Contact · Raum & Form
+description: Questions about a piece, delivery or selling? The fastest way to reach us is the form. We answer within one working day.
+page: contact
+scripts: contact.js
+-->
+<div class="container page-bottom">
+  <h1 class="display" style="padding:56px 0 48px">Contact</h1>
+  <div class="contact-grid">
+    <div>
+      <h2 class="h3">The fastest way to reach us is the form. We answer within one working day.</h2>
+      <dl class="mt-32 stack-24">
+        <div><dt class="caption t2">Warehouse</dt><dd class="body-sm mt-4">Valencia, Spain (concept address)<br>Visits by appointment, Monday to Saturday</dd></div>
+        <div><dt class="caption t2">Email</dt><dd class="body-sm mt-4">hello@raumundform.example</dd></div>
+        <div><dt class="caption t2">Selling a piece?</dt><dd class="body-sm mt-4">Submit it through the Sell with us form; our team reviews every application.<br><a class="link link--sm" href="sell.html">Sell with us</a></dd></div>
+      </dl>
+      <p class="body-sm t2 mt-32">Questions about delivery, returns or reservations? <a href="about.html#faq">Read the FAQ</a>.</p>
+    </div>
+    <div>
+      <form id="contact-form" novalidate>
+        <div id="errsum" hidden></div>
+        <div class="form-grid">
+          <div class="field"><label for="ct-name">Name *</label><input id="ct-name" class="input" autocomplete="name"></div>
+          <div class="field"><label for="ct-email">Email *</label><input id="ct-email" class="input" type="email" autocomplete="email"></div>
+          <div class="field span-2"><label for="ct-subject">Subject or piece number (optional)</label><input id="ct-subject" class="input" placeholder="For example R&amp;F-0142"></div>
+          <div class="field span-2"><label for="ct-msg">Message *</label><textarea id="ct-msg" class="textarea" rows="6"></textarea></div>
+        </div>
+        <div class="btn-row mt-24"><button class="btn btn--primary" type="submit">Send message</button></div>
+        <p class="caption t2 mt-12">Concept prototype: messages are not sent anywhere.</p>
+      </form>
+      <div id="contact-done" hidden tabindex="-1"></div>
+    </div>
+  </div>
+
+  <section class="section reveal" aria-labelledby="wait-title">
+    <div class="section-head"><h2 class="h2" id="wait-title">Where every piece waits for you</h2><p class="body-sm t2 hide-mobile">Photographed in daylight, in the room where it is stored</p></div>
+    <div class="photos-3">
+      <img src="assets/img/lounge-card.webp" alt="Lounge Chair No. 7 in the warehouse" loading="lazy">
+      <img src="assets/img/sofa-card.webp" alt="Sofa Lunde in the warehouse" loading="lazy">
+      <img src="assets/img/sideboard-card.webp" alt="Sideboard S-4 in the warehouse" loading="lazy">
+    </div>
+  </section>
+</div>

@@ -1,0 +1,32 @@
+<!--
+title: Collection · Raum & Form
+description: Browse collectible seating, tables, storage and lighting from 1950 to 1990. Filter by type, decade, designer, material, price and availability.
+page: collection
+scripts: collection.js
+-->
+<div class="container page-bottom">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collection</span></nav>
+  <div class="page-title"><h1 class="h1" id="col-title">Collection</h1><span class="count" id="col-count"></span></div>
+
+  <div class="collection">
+    <aside class="filters filters--desktop" aria-label="Filters">
+      <form id="filters-desktop" novalidate></form>
+    </aside>
+    <section aria-labelledby="col-title">
+      <div class="mobile-bar">
+        <button class="btn btn--secondary" type="button" id="open-filters">Filters <span id="filters-n"></span></button>
+        <button class="btn btn--secondary" type="button" id="open-sort">Sort: <span id="sort-short">Newest</span></button>
+      </div>
+      <div class="collection__bar">
+        <p class="body-sm t2" id="showing" role="status" aria-live="polite"></p>
+        <div class="sort sort--desktop">
+          <label for="sort" class="body-sm t2">Sort</label>
+          <select id="sort" class="select"></select>
+        </div>
+      </div>
+      <div class="active-filters" id="active-filters"></div>
+      <div class="cards cards--3" id="grid"></div>
+      <div id="empty" hidden></div>
+    </section>
+  </div>
+</div>
