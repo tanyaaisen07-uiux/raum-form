@@ -51,7 +51,7 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   font-variant-numeric: tabular-nums;
 }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -312,6 +312,11 @@ ul, ol { padding: 0; list-style: none; }
 .hero__promo:hover .hero__promo-cta { text-decoration-thickness: 2px; }
 .hero__promo-title { font-family: var(--f-head); font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; margin: 8px 0 12px; }
 .hero__promo-cta { margin-top: 12px; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .hero__promo { padding: 20px 22px; }
+  .hero__promo-title { font-size: 24px; margin: 6px 0 8px; }
+  .hero__promo .hero__promo-sub { display: none; }
+}
 @media (max-width: 1023px) {
   .hero__img { aspect-ratio: 4 / 3; object-position: 74% 50%; }
   .hero__promo { position: static; width: auto; min-height: 0; padding: 24px 20px; border-bottom: 1px solid var(--border); }
