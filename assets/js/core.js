@@ -46,12 +46,14 @@
     firstOrderUsed: false,
     subscribed: false,
     orders: [],
+    delivery: { country: "Spain", white: false },
     seller: { submissions: [], overrides: {} }
   });
   let state;
   try { state = Object.assign(DEFAULT(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { state = DEFAULT(); }
   state.sim = Object.assign(DEFAULT().sim, state.sim || {});
   state.seller = Object.assign(DEFAULT().seller, state.seller || {});
+  state.delivery = Object.assign(DEFAULT().delivery, state.delivery || {});
   const listeners = [];
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} listeners.forEach(fn => fn(state)); }
   function onChange(fn) { listeners.push(fn); }
@@ -120,8 +122,28 @@
   }
 
   /* ---------- pricing ---------- */
-  const OFFER_RATE = 0.2;
-  function offerFor(p) { return p && p.offer && p.price ? Math.round(p.price * OFFER_RATE) : 0; }
+  const OFFER_RATE = 0.2, SUB_RATE = 0.15;
+  function offerFor(p, rate = OFFER_RATE) { return p && p.offer && p.price ? Math.round(p.price * rate) : 0; }
+  /** Best discount we can show before the email is known. kind: first (pending) | sub | null */
+  function previewOffer(p) {
+    if (!p || !p.offer || !p.price) return { kind: null, rate: 0 };
+    if (!state.firstOrderUsed) return { kind: "first", rate: OFFER_RATE, pending: true };
+    if (state.subscribed) return { kind: "sub", rate: SUB_RATE };
+    return { kind: null, rate: 0 };
+  }
+
+  /* ---------- crate shipping (illustrative tariffs) ---------- */
+  const SHIP = {
+    Spain: { base: 120, perKg: 2.5, days: "7 to 10 business days", wg: 90 },
+    France: { base: 160, perKg: 3.3, days: "10 to 14 business days", wg: 140 },
+    Germany: { base: 180, perKg: 4.5, days: "10 to 14 business days", wg: 140 },
+    Switzerland: { base: 220, perKg: 5, days: "12 to 16 business days", wg: 140, customs: true }
+  };
+  const SHIP_COUNTRIES = Object.keys(SHIP);
+  function shipQuote(p, country) {
+    const t = SHIP[country]; if (!t || !p) return null;
+    return { price: Math.round((t.base + t.perKg * (p.kg || 30)) / 5) * 5, days: t.days, wg: t.wg, customs: !!t.customs };
+  }
 
   /* ---------- layout ---------- */
   const NAV = [
@@ -422,5 +444,5 @@
   setInterval(() => { if (checkExpiry()) document.dispatchEvent(new CustomEvent("rf:sim")); }, 15000);
   window.addEventListener("storage", (e) => { if (e.key === KEY) location.reload(); });
 
-  window.RF = { $, $$, esc, eur, qs, byId, icon, store, statusOf, fmtLeft, offerFor, card, conditionBlock, alertBox, overlay, toast, validate, setError, isEmail, products, designers, CONDITION, page, reveal };
+  window.RF = { $, $$, esc, eur, qs, byId, icon, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, OFFER_RATE, SUB_RATE, card, conditionBlock, alertBox, overlay, toast, validate, setError, isEmail, products, designers, CONDITION, page, reveal };
 })();

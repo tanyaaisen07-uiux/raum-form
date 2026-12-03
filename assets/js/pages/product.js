@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, qs, byId, products, store, statusOf, fmtLeft, offerFor, card, conditionBlock, alertBox, overlay, toast, validate, isEmail, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, qs, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, card, conditionBlock, alertBox, overlay, toast, validate, isEmail, CONDITION } = window.RF;
   const root = $("#product-root");
   const p = byId(qs("id") || "lounge-chair-no-7");
   if (!p) {
@@ -7,7 +7,8 @@
     return;
   }
   document.title = `${p.title} · ${p.designer} · Raum & Form`;
-  let country = "Spain";
+  let country = store.state.delivery.country || "Spain";
+  let gradePeek = p.condition;
 
   const GROUPS = [["all", "All"], ["situ", "In situ"], ["details", "Details & joinery"], ["mark", "Maker's mark"], ["flaws", "Documented flaws"]];
   const media = () => p.images.map((im, i) => Object.assign({}, im, { idx: i })).concat((p.flaws || []).map((f, i) => ({ src: f.src, alt: f.caption, group: "flaws", flaw: i })));
@@ -43,10 +44,10 @@
   function priceHTML(st) {
     if (st === "sold") return `<p class="price-lg">Sold</p><p class="caption t2 mt-8">Sold at the listed price. Similar pieces are shown below.</p>`;
     if (p.status === "request") return `<p class="price-lg">Price on request</p><p class="caption t2 mt-8">Send an enquiry and we reply within one working day. This piece cannot be reserved or added to the cart.</p>`;
-    const off = offerFor(p);
+    const po = previewOffer(p), off = offerFor(p, po.rate);
     return `<p class="price-lg">${eur(p.price)}</p>
-      ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;with the first-order offer · −20%</p>
-      <p class="caption t2 mt-4">For new customers, on eligible pieces. Applied at checkout once eligibility is confirmed. Not combined with other offers.</p>` : ""}
+      ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the first-order offer · −20%" : "with your subscriber offer · −15%"}</p>
+      <p class="caption t2 mt-4">${po.kind === "first" ? "For new customers, on eligible pieces. Confirmed with your email at checkout." : "Your newsletter offer on this eligible piece."} We apply the highest available discount automatically; offers are not combined.</p>` : ""}
       <p class="caption t2 mt-4">Price includes VAT. Sold under the margin scheme for second-hand goods, so VAT is not shown separately (to be confirmed).</p>`;
   }
 
@@ -71,13 +72,13 @@
       <a class="link mt-8" href="#similar">See similar pieces</a>`;
     if (st === "sold") return `<a class="btn btn--primary btn--block" href="#similar">See similar pieces</a>
       <button type="button" class="link mt-8" data-act="enquire">Ask us to find a similar piece</button>`;
-    return `<button type="button" class="btn btn--primary btn--block" data-act="enquire">Enquire about this piece</button>
+    return `<button type="button" class="btn btn--primary btn--block" data-act="enquire">Ask a specialist about this piece</button>
       <p class="caption t2 mt-12">Price on request pieces are sold by enquiry only: no cart or reservation.</p>${secondary(true)}`;
   }
 
   function secondary(noEnquire) {
     return `<div class="secondary-actions mt-12">
-      ${noEnquire ? "" : `<button type="button" class="link" data-act="enquire">Enquire about this piece</button>`}
+      ${noEnquire ? "" : `<button type="button" class="link" data-act="enquire">Ask a specialist</button>`}
       <button type="button" class="link" data-act="video">Request a video viewing</button>
       <button type="button" class="link" data-act="share">Share with your designer</button></div>`;
   }
@@ -183,13 +184,23 @@
 
   function deliveryHTML(st) {
     if (st === "sold") return "";
-    const C = ["Spain", "France", "Germany", "Switzerland"];
-    const line = country === "Spain" ? "€180 · 7 to 10 days · crated and insured" : "Calculated at checkout · crated and insured";
+    const q = shipQuote(p, country);
     return `<div class="details__block" style="border-top:1px solid var(--border-strong)">
       <p class="caption t2" id="deliv-label">Delivery to</p>
-      <div class="chips mt-12" role="radiogroup" aria-labelledby="deliv-label">${C.map(c => `<button type="button" class="chip" role="radio" aria-checked="${country === c}" data-country="${c}">${c}</button>`).join("")}</div>
-      <p class="body-sm mt-12" aria-live="polite">${line}</p>
-      <p class="caption t2 mt-8">Spain price is illustrative. France, Germany and Switzerland: delivery calculated at checkout. Other destinations: <a href="contact.html">contact us</a> for a delivery quote.</p>
+      <div class="chips mt-12" role="radiogroup" aria-labelledby="deliv-label">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${country === c}" data-country="${c}">${c}</button>`).join("")}</div>
+      <p class="body-sm mt-12" aria-live="polite"><strong style="font-weight:500">${eur(q.price)}</strong> · insured crate shipping · ${q.days}</p>
+      <p class="caption t2 mt-4">Optional white-glove: +${eur(q.wg)} for carrying in, unpacking and taking the crate away. Choose it in the cart.${q.customs ? " Swiss import VAT and duties are charged on delivery and not included." : ""}</p>
+      <p class="caption t2 mt-8">Illustrative tariffs based on the crate (${p.kg} kg). Free collection from Valencia. Other destinations: <a href="contact.html">contact us</a> for a quote.</p>
+    </div>`;
+  }
+
+  function conditionMini() {
+    const g = gradePeek, c = CONDITION[g];
+    return `<div class="cond-mini">
+      <div class="cond-mini__head"><span class="body-sm" style="font-weight:500">Condition ${p.condition} / 5</span><button type="button" class="link link--sm" data-act="cond">Full scale ${icon("info", "icon icon--sm")}</button></div>
+      <div class="cond-mini__bar" role="radiogroup" aria-label="Condition scale, tap a grade to read what it means">${[1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" aria-checked="${i === g}" class="${i <= p.condition ? "is-on" : ""} ${i === g ? "is-peek" : ""}" data-grade="${i}" aria-label="${i}: ${CONDITION[i].label}${i === p.condition ? ", this piece" : ""}"><span>${i}</span></button>`).join("")}</div>
+      <p class="caption mt-8" aria-live="polite"><strong style="font-weight:500">${g} · ${c.label}${g === p.condition ? " · this piece" : ""}</strong><br><span class="t2">${c.note}</span></p>
+      ${p.makersMark ? `<p class="caption mt-8 mark-line">${icon("checkCircle", "icon icon--sm")}<span>Maker's label found under the seat · photo to be added</span></p>` : `<p class="caption t2 mt-8">Maker's mark: checked during inspection (demo listing)</p>`}
     </div>`;
   }
 
@@ -207,7 +218,8 @@
             <p class="body mt-8">${esc(p.designer)}</p>
             <h1 class="h1 details__title">${esc(p.title)}</h1>
             <p class="caption t2">${esc(p.country)} · ${p.year} · ${esc(p.materialText)}</p>
-            <div class="mt-8 head-status">${statusLine(st)}<button type="button" class="cond-badge" data-act="cond" aria-label="Condition ${p.condition} of 5, ${c.label}. Open the condition scale">Condition ${p.condition}/5 · ${c.label} ${icon("info", "icon icon--sm")}</button></div>
+            <div class="mt-8 head-status">${statusLine(st)}</div>
+            <div class="mt-16" id="cond-mini">${conditionMini()}</div>
           </div>
           <div class="details__block" style="padding-top:0">${priceHTML(st)}</div>
           <div class="details__block" style="padding-top:0" id="actions">${actionsHTML(st)}</div>
@@ -311,7 +323,7 @@
   function enquiry(kind, opener) {
     const notify = kind === "notify";
     const { el, close } = overlay(`<div class="scrim scrim--center"><div class="dialog" aria-labelledby="eq-title">
-      <div class="dialog__head"><h2 class="h3" id="eq-title">${notify ? "Notify me" : "Enquire about this piece"}</h2><button class="icon-btn" data-close aria-label="Close">${icon("close")}</button></div>
+      <div class="dialog__head"><h2 class="h3" id="eq-title">${notify ? "Notify me" : "Ask a specialist"}</h2><button class="icon-btn" data-close aria-label="Close">${icon("close")}</button></div>
       <form class="dialog__body" novalidate>
         <p class="t2 body-sm">${esc(p.title)} · ${esc(p.ref)}</p>
         <div class="form-stack mt-24">
@@ -349,10 +361,13 @@
     const tb = e.target.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; paintGallery(); $(`[data-tab="${tab}"]`).focus(); }
     const g = e.target.closest("[data-open]"); if (g) lightbox(currentList(), +g.dataset.open, g);
     const fl = e.target.closest("[data-flaw]"); if (fl) lightbox(p.flaws.map(x => ({ src: x.src, alt: x.caption, group: "flaws" })), +fl.dataset.flaw, fl);
-    const c = e.target.closest("[data-country]"); if (c) { country = c.dataset.country; const y = scrollY; render(); scrollTo(0, y); $(`[data-country="${country}"]`).focus(); }
+    const c = e.target.closest("[data-country]"); if (c) { country = c.dataset.country; store.state.delivery.country = country; store.save(); const y = scrollY; render(); scrollTo(0, y); $(`[data-country="${country}"]`).focus(); }
+    const gr = e.target.closest("[data-grade]"); if (gr) { gradePeek = +gr.dataset.grade; $("#cond-mini").innerHTML = conditionMini(); $(`[data-grade="${gradePeek}"]`).focus(); }
   });
   root.addEventListener("keydown", (e) => {
     const mk = e.target.closest("g.mark"); if (mk && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mk.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
+    const gr = e.target.closest("[data-grade]");
+    if (gr && ["ArrowRight", "ArrowLeft"].includes(e.key)) { e.preventDefault(); gradePeek = Math.min(5, Math.max(1, gradePeek + (e.key === "ArrowRight" ? 1 : -1))); $("#cond-mini").innerHTML = conditionMini(); $(`[data-grade="${gradePeek}"]`).focus(); return; }
     const c = e.target.closest("[data-country]"); if (!c || !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
     const all = $$("[data-country]"); const i = all.indexOf(c) + (e.key === "ArrowRight" ? 1 : -1);
     const n = all[(i + all.length) % all.length]; n.click();

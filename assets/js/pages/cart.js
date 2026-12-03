@@ -1,7 +1,6 @@
 (function () {
-  const { $, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, card, alertBox, overlay, toast, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, card, alertBox, overlay, toast, CONDITION } = window.RF;
   const root = $("#cart-root");
-  const DELIVERY_ES = 180;
 
   function itemState(id) {
     const st = statusOf(id);
@@ -31,7 +30,7 @@
 
   function itemHTML(id) {
     const p = byId(id), ist = itemState(id);
-    const off = offerFor(p);
+    const po = previewOffer(p), off = offerFor(p, po.rate);
     const blocked = ist === "sold" || ist === "taken";
     return `<div class="cart-item ${blocked ? "is-blocked" : ""}">
       <div class="cart-item__state">${stateBlock(id, ist)}</div>
@@ -44,29 +43,50 @@
         <div><button class="link link--sm" data-remove="${id}" aria-label="Remove ${esc(p.title)} from cart">Remove</button></div>
       </div>
       <div class="cart-item__price">
-        ${blocked ? `<span class="price">${ist === "sold" ? "Sold" : "Unavailable"}</span>` : off ? `<span class="caption t2 strike">${eur(p.price)}</span><span class="now">${eur(p.price - off)}</span><span class="meta accent">First-order offer · −20%</span>` : `<span class="now">${eur(p.price)}</span>`}
+        ${blocked ? `<span class="price">${ist === "sold" ? "Sold" : "Unavailable"}</span>` : off ? `<span class="caption t2 strike">${eur(p.price)}</span><span class="now">${eur(p.price - off)}</span><span class="meta accent">${po.kind === "first" ? "First-order offer · −20%" : "Subscriber offer · −15%"}</span>` : `<span class="now">${eur(p.price)}</span>`}
       </div>
     </div>`;
   }
 
-  function summary(ids, { reservedFlow }) {
+  function deliveryBox(items) {
+    const d = store.state.delivery;
+    const qs = items.map(p => shipQuote(p, d.country));
+    const ship = qs.reduce((a, q) => a + q.price, 0), wg = qs.reduce((a, q) => a + q.wg, 0);
+    return `<section class="summary deliv-calc" aria-labelledby="dc-title">
+      <h2 class="h4" id="dc-title">Delivery in a wooden crate</h2>
+      <p class="caption t2 mt-4" id="dc-country-l">Ship to</p>
+      <div class="chips mt-8" role="radiogroup" aria-labelledby="dc-country-l">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${d.country === c}" data-ship="${c}">${c}</button>`).join("")}</div>
+      <p class="body-sm mt-12"><strong style="font-weight:500">Insured crate shipping · ${eur(ship)}</strong><br><span class="t2">${qs[0].days} · crated, insured for the full price</span></p>
+      <label class="check mt-8"><input type="checkbox" data-white ${d.white ? "checked" : ""}><span><strong style="font-weight:500">White-glove · +${eur(wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away. Worth it for heavy chairs and sideboards.</span></span></label>
+      ${qs[0].customs ? `<p class="caption mt-8">${icon("info", "icon icon--sm")} Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}
+      <p class="caption t2 mt-8">Illustrative tariffs, calculated from the crate weight (${items.map(p => p.kg + " kg").join(", ")}). Free collection from Valencia: choose it at checkout. Other countries: <a href="contact.html">contact us</a> for a quote.</p>
+    </section>`;
+  }
+
+  function summary(ids) {
     const items = ids.map(byId);
+    const d = store.state.delivery;
     const sub = items.reduce((a, p) => a + p.price, 0);
-    const off = items.reduce((a, p) => a + offerFor(p), 0);
-    const del = items.length * DELIVERY_ES;
-    const total = sub - off + del;
-    return { sub, off, del, total, html: `<section class="summary" aria-labelledby="sum-title">
+    const offs = items.map(p => { const po = previewOffer(p); return { po, v: offerFor(p, po.rate) }; });
+    const off = offs.reduce((a, o) => a + o.v, 0);
+    const kind = (offs.find(o => o.v) || {}).po?.kind;
+    const qs = items.map(p => shipQuote(p, d.country));
+    const ship = qs.reduce((a, q) => a + q.price, 0), wg = d.white ? qs.reduce((a, q) => a + q.wg, 0) : 0;
+    const total = sub - off + ship + wg;
+    return { sub, off, total, html: `<section class="summary" aria-labelledby="sum-title">
       <h2 class="h3" id="sum-title">Your order</h2>
-      ${items.map(p => `<div class="summary__piece"><img src="${p.card}" alt=""><div><p class="meta t2">${esc(p.ref)} · ${esc(p.designer)}</p><p class="body-sm">${esc(p.title)}</p>
-        <p class="caption">${offerFor(p) ? `<span class="strike t2">${eur(p.price)}</span> <span class="accent">${eur(p.price - offerFor(p))}</span>` : eur(p.price)}</p></div></div>`).join("")}
+      ${items.map((p, i) => `<div class="summary__piece"><img src="${p.card}" alt=""><div><p class="meta t2">${esc(p.ref)} · ${esc(p.designer)}</p><p class="body-sm">${esc(p.title)}</p>
+        <p class="caption">${offs[i].v ? `<span class="strike t2">${eur(p.price)}</span> <span class="accent">${eur(p.price - offs[i].v)}</span>` : eur(p.price)}</p></div></div>`).join("")}
       <dl class="summary__rows">
         <div class="summary__row"><dt>Subtotal</dt><dd>${eur(sub)}</dd></div>
-        ${off ? `<div class="summary__row summary__row--offer is-pending"><dt>First-order offer · −20%</dt><dd>−${eur(off)}</dd></div>` : ""}
-        <div class="summary__row"><dt>Delivery · Spain (illustrative)</dt><dd>${eur(del)}</dd></div>
+        ${off ? `<div class="summary__row summary__row--offer ${kind === "first" ? "is-pending" : ""}"><dt>${kind === "first" ? "First-order offer · −20%" : "Subscriber offer · −15%"}</dt><dd>−${eur(off)}</dd></div>` : ""}
+        <div class="summary__row"><dt>Crate shipping · ${esc(d.country)}</dt><dd>${eur(ship)}</dd></div>
+        ${wg ? `<div class="summary__row"><dt>White-glove</dt><dd>${eur(wg)}</dd></div>` : ""}
+        ${qs[0].customs ? `<div class="summary__row"><dt>Swiss import VAT and duties</dt><dd>On delivery</dd></div>` : ""}
         <div class="summary__row"><dt>VAT</dt><dd>Included</dd></div>
       </dl>
       <div class="summary__total"><span>Total</span><span class="price-lg">${eur(total)}</span></div>
-      <p class="summary__note">${off ? `Applies if this is your first order; confirmed with your email at the Contact step. Without the offer the total is ${eur(sub + del)}. Offers are not combined.` : "Offers are not combined."}</p>
+      <p class="summary__note">${off ? (kind === "first" ? `Highest available discount selected automatically: the first-order offer, confirmed with your email at checkout. Without it the total is ${eur(total + off)}. Offers are not combined.` : `Highest available discount selected automatically: your subscriber offer. Offers are not combined.`) : "No hidden costs: this total is what you pay at checkout, before any customs outside the EU."}</p>
     </section>` };
   }
 
@@ -90,7 +110,7 @@
     const others = ids.filter(id => id !== reservedId);
     const sumIds = reservedId ? [reservedId] : purchasable;
     const canCheckout = !!reservedId;
-    const sm = sumIds.length ? summary(sumIds, { reservedFlow: !!reservedId }) : null;
+    const sm = sumIds.length ? summary(sumIds) : null;
 
     root.innerHTML = `<div class="two-col">
       <div>
@@ -99,10 +119,10 @@
         <a class="link mt-16" href="collection.html">Continue browsing</a>
       </div>
       <div class="two-col__side">
+        ${sumIds.length ? deliveryBox(sumIds.map(byId)) : ""}
         ${sm ? sm.html : ""}
         ${canCheckout ? `<a class="btn btn--primary btn--block" href="checkout.html">Proceed to checkout</a>`
           : `<button class="btn btn--primary btn--block" disabled aria-describedby="co-note">Proceed to checkout</button><p class="caption t2" id="co-note">${purchasable.length ? "Reserve the piece to continue. It's free and holds it for 48 hours." : "Remove unavailable pieces to continue."}</p>`}
-        <p class="caption t2">France, Germany and Switzerland: delivery calculated at checkout. Other destinations: <a href="contact.html">contact us</a> for a delivery quote.</p>
       </div>
     </div>
     ${sm ? `<div class="summary-bar"><div><p class="caption t2">Total</p><p class="price">${eur(sm.total)}</p></div>${canCheckout ? `<a class="btn btn--primary" href="checkout.html">Checkout</a>` : `<button class="btn btn--primary" disabled>Reserve to continue</button>`}</div>` : ""}`;
@@ -124,7 +144,9 @@
     render(); toast("This piece can't be reserved right now.");
   }
 
+  root.addEventListener("change", (e) => { if (e.target.matches("[data-white]")) { store.state.delivery.white = e.target.checked; store.save(); render(); $("[data-white]").focus(); } });
   root.addEventListener("click", (e) => {
+    const sh = e.target.closest("[data-ship]"); if (sh) { store.state.delivery.country = sh.dataset.ship; store.save(); render(); $(`[data-ship="${sh.dataset.ship}"]`).focus(); return; }
     const r = e.target.closest("[data-reserve]"); if (r) reserve(r.dataset.reserve, false);
     const rm = e.target.closest("[data-remove]"); if (rm) { const p = byId(rm.dataset.remove); store.removeFromCart(rm.dataset.remove); render(); toast(`${esc(p.title)} removed from your cart.`); }
     if (e.target.closest("[data-cancel]")) { store.cancelReservation(); render(); toast("Reservation cancelled. The piece stays in your cart, not held."); }

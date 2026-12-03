@@ -16,7 +16,7 @@ window.RF_DATA = (function () {
       manufacturer: "Halvorsen Møbler", country: "Denmark", cc: "DK", year: 1962, type: "Seating",
       materials: ["Teak", "Leather"], materialText: "Teak frame, cognac leather cushions",
       dims: "W 78 × D 82 × H 74 cm", dimsFull: "W 78 × D 82 × H 74 cm, seat 38 cm",
-      size: { w: 78, d: 82, h: 74, seat: 38 }, crate: "Crate approx. W 90 × D 95 × H 86 cm · 24 kg",
+      size: { w: 78, d: 82, h: 74, seat: 38 }, kg: 24, crate: "Crate approx. W 90 × D 95 × H 86 cm · 24 kg",
       price: 3400, status: "available", offer: true, added: 8, condition: 4,
       card: IMG + "lounge-card.webp",
       images: [
@@ -49,7 +49,7 @@ window.RF_DATA = (function () {
       manufacturer: "Lunde Verksted", country: "Norway", cc: "NO", year: 1968, type: "Seating",
       materials: ["Wool", "Teak"], materialText: "Wool upholstery, teak legs",
       dims: "W 210 × D 86 × H 78 cm", dimsFull: "W 210 × D 86 × H 78 cm, seat 42 cm",
-      size: { w: 210, d: 86, h: 78, seat: 42 }, crate: "Crate approx. W 222 × D 98 × H 90 cm · 62 kg",
+      size: { w: 210, d: 86, h: 78, seat: 42 }, kg: 62, crate: "Crate approx. W 222 × D 98 × H 90 cm · 62 kg",
       price: 4800, status: "available", offer: false, added: 7, condition: 3,
       card: IMG + "sofa-card.webp",
       images: [
@@ -65,7 +65,7 @@ window.RF_DATA = (function () {
       manufacturer: "Vettore Arredamenti", country: "Italy", cc: "IT", year: 1959, type: "Storage",
       materials: ["Rosewood", "Steel"], materialText: "Rosewood veneer, black steel legs",
       dims: "W 220 × D 45 × H 72 cm", dimsFull: "W 220 × D 45 × H 72 cm",
-      size: { w: 220, d: 45, h: 72 }, crate: "Crate approx. W 232 × D 57 × H 84 cm · 70 kg",
+      size: { w: 220, d: 45, h: 72 }, kg: 70, crate: "Crate approx. W 232 × D 57 × H 84 cm · 70 kg",
       price: 3900, status: "available", offer: false, added: 6, condition: 4,
       card: IMG + "sideboard-card.webp",
       images: [
@@ -81,7 +81,7 @@ window.RF_DATA = (function () {
       manufacturer: "Studio Arnaud", country: "France", cc: "FR", year: 1971, type: "Lighting",
       materials: ["Brass", "Glass"], materialText: "Brass stem and base, opal glass shade",
       dims: "Ø 35 × H 165 cm", dimsFull: "Ø 35 × H 165 cm",
-      size: { dia: 35, h: 165 }, crate: "Crate approx. W 47 × D 47 × H 177 cm · 14 kg",
+      size: { dia: 35, h: 165 }, kg: 14, crate: "Crate approx. W 47 × D 47 × H 177 cm · 14 kg",
       price: 1150, status: "reserved", offer: false, added: 5, condition: 4,
       reservedUntil: "Held for another buyer for up to 48 hours",
       card: IMG + "lamp-card.webp",
@@ -98,7 +98,7 @@ window.RF_DATA = (function () {
       manufacturer: "Weiss Werkstätten", country: "Germany", cc: "DE", year: 1974, type: "Tables",
       materials: ["Oak"], materialText: "Solid oak top and pedestal",
       dims: "Ø 120 × H 74 cm", dimsFull: "Ø 120 × H 74 cm, seats 4 to 5",
-      size: { dia: 120, h: 74 }, crate: "Two crates: top 132 × 132 × 12 cm, base 62 × 62 × 86 cm · 48 kg",
+      size: { dia: 120, h: 74 }, kg: 48, crate: "Two crates: top 132 × 132 × 12 cm, base 62 × 62 × 86 cm · 48 kg",
       price: 2600, status: "available", offer: true, added: 4, condition: 3,
       card: IMG + "pedestal-card.webp",
       images: [
@@ -114,7 +114,7 @@ window.RF_DATA = (function () {
       manufacturer: "Ferrer Mobiliario", country: "Spain", cc: "ES", year: 1966, type: "Seating",
       materials: ["Walnut", "Steel"], materialText: "Moulded walnut plywood, black steel frame",
       dims: "W 48 × D 52 × H 80 cm", dimsFull: "W 48 × D 52 × H 80 cm, seat 45 cm (each)",
-      size: { w: 48, d: 52, h: 80, seat: 45 }, crate: "Two crates, each W 60 × D 64 × H 92 cm · 16 kg in total",
+      size: { w: 48, d: 52, h: 80, seat: 45 }, kg: 16, crate: "Two crates, each W 60 × D 64 × H 92 cm · 16 kg in total",
       price: 950, status: "available", offer: true, added: 3, condition: 4,
       card: IMG + "chairs-card.webp",
       images: [
@@ -130,7 +130,7 @@ window.RF_DATA = (function () {
       manufacturer: "Albrecht AG", country: "Switzerland", cc: "CH", year: 1970, type: "Storage",
       materials: ["Lacquered wood", "Glass"], materialText: "White lacquered frame, glass doors and shelves",
       dims: "W 180 × D 40 × H 75 cm", dimsFull: "W 180 × D 40 × H 75 cm",
-      size: { w: 180, d: 40, h: 75 }, crate: "Crate approx. W 192 × D 52 × H 87 cm · 58 kg; glass packed separately",
+      size: { w: 180, d: 40, h: 75 }, kg: 58, crate: "Crate approx. W 192 × D 52 × H 87 cm · 58 kg; glass packed separately",
       price: null, status: "request", offer: false, added: 2, condition: 4,
       card: IMG + "shelving-card.webp",
       images: [
@@ -146,7 +146,7 @@ window.RF_DATA = (function () {
       manufacturer: "Marin Design", country: "Italy", cc: "IT", year: 1979, type: "Tables",
       materials: ["Travertine", "Steel"], materialText: "Travertine top, chromed tubular steel",
       dims: "W 50 × D 50 × H 45 cm", dimsFull: "W 50 × D 50 × H 45 cm",
-      size: { w: 50, d: 50, h: 45 }, crate: "Crate approx. W 62 × D 62 × H 57 cm · 22 kg",
+      size: { w: 50, d: 50, h: 45 }, kg: 22, crate: "Crate approx. W 62 × D 62 × H 57 cm · 22 kg",
       price: 780, status: "sold", offer: false, added: 1, condition: 3,
       card: IMG + "sidetable-card.webp",
       images: [

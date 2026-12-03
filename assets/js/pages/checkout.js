@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, card, alertBox, toast, validate, setError, isEmail, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, OFFER_RATE, SUB_RATE, card, alertBox, toast, validate, setError, isEmail, CONDITION } = window.RF;
   const main = $("#co-main"), side = $("#co-side"), bar = $("#co-bar");
   const KEY = "rf_checkout_v1";
   const STEPS = ["contact", "delivery", "payment", "review"];
@@ -8,10 +8,11 @@
 
   let co;
   try { co = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { co = null; }
-  const fresh = () => ({ contact: {}, offer: "pending", delivery: { country: "Spain", method: "white" }, payment: { method: "card", billingSame: true }, max: 0, id: null });
+  const fresh = () => ({ contact: {}, offer: "pending", delivery: { country: store.state.delivery.country || "Spain", method: "ship", white: !!store.state.delivery.white }, payment: { method: "card", billingSame: true }, max: 0, id: null });
   const r = store.state.reservation;
   if (!co || !r || co.id !== r.id) co = fresh();
   if (r) co.id = r.id;
+  if (co.delivery.method === "white") co.delivery.method = "ship";
   const saveCo = () => sessionStorage.setItem(KEY, JSON.stringify(co));
 
   let step = STEPS.includes(location.hash.slice(1)) ? location.hash.slice(1) : STEPS[Math.min(co.max, 3)];
@@ -36,32 +37,49 @@
   }
 
   // ---------- money ----------
+  function offerInfo() {
+    const p = byId(co.id);
+    if (!p.offer) return { kind: null, rate: 0 };
+    if (co.offer === "applied") return { kind: "first", rate: OFFER_RATE };
+    if (co.offer === "sub") return { kind: "sub", rate: SUB_RATE };
+    if (co.offer === "pending") return previewOffer(p);
+    return { kind: null, rate: 0 };
+  }
   function money() {
     const p = byId(co.id);
-    const off = co.offer === "not-eligible" ? 0 : offerFor(p);
+    const oi = offerInfo(), off = offerFor(p, oi.rate);
     const c = co.delivery.country || "Spain";
-    const method = co.delivery.method || "white";
-    let del = 180, delLabel = `Delivery · Spain (illustrative)`, delText = eur(180), delKnown = true;
-    if (method === "collect") { del = 0; delLabel = "Collection · Valencia warehouse"; delText = "Free"; }
-    else if (c !== "Spain") { del = 0; delKnown = false; delLabel = `Delivery · ${c}`; delText = "Calculated at checkout"; }
+    const method = co.delivery.method || "ship";
+    const q = shipQuote(p, c);
+    const rows = [];
+    let del = 0, delKnown = true;
+    if (method === "collect") rows.push(["Collection · Valencia warehouse", "Free"]);
+    else if (!q) { delKnown = false; rows.push([`Delivery · ${c}`, "Quote by email"]); }
+    else {
+      del = q.price; rows.push([`Crate shipping · ${c}`, eur(q.price)]);
+      if (co.delivery.white) { del += q.wg; rows.push(["White-glove", eur(q.wg)]); }
+      if (q.customs) rows.push(["Swiss import VAT and duties", "On delivery"]);
+    }
     const total = p.price - off + del;
-    return { p, off, del, delLabel, delText, delKnown, total, totalText: delKnown ? eur(total) : `${eur(total)} + delivery` };
+    return { p, oi, off, del, q, rows, delKnown, total, totalText: delKnown ? eur(total) : `${eur(total)} + delivery` };
   }
 
   function summaryHTML(done) {
     const m = money(); const p = m.p;
-    const pending = co.offer === "pending" && m.off;
-    const note = done ? (co.offer === "applied" ? "Paid · first-order offer used. Offers are not combined." : "Offers are not combined.")
-      : co.offer === "applied" ? `New customer confirmed. Offers are not combined.`
-      : co.offer === "not-eligible" ? `The first-order offer doesn't apply to this order. Offers are not combined.`
-      : m.off ? `Applies if this is your first order; confirmed with your email at the Contact step. Without the offer the total is ${eur(p.price + m.del)}.` : "Offers are not combined.";
+    const pending = co.offer === "pending" && m.oi.kind === "first";
+    const offLabel = m.oi.kind === "sub" ? "Subscriber offer · −15%" : "First-order offer · −20%";
+    const note = done ? (m.off ? `Paid · ${m.oi.kind === "sub" ? "subscriber" : "first-order"} offer used. Offers are not combined.` : "Paid. Offers are not combined.")
+      : co.offer === "applied" ? `First-order offer (20%) applied: the highest available discount, selected automatically. Offers are not combined.`
+      : co.offer === "sub" ? `Subscriber offer (15%) applied: the highest discount available to you, selected automatically.`
+      : co.offer === "not-eligible" ? `No offer applies to this order. Offers are not combined.`
+      : m.off ? `Highest available discount selected automatically; confirmed with your email at the Contact step. Without it the total is ${m.delKnown ? eur(m.total + m.off) : eur(p.price) + " + delivery"}.` : "Offers are not combined.";
     return `<section class="summary" aria-labelledby="sum-title"><h2 class="h3" id="sum-title">Your order</h2>
       <div class="summary__piece"><img src="${p.card}" alt=""><div><p class="meta t2">${esc(p.ref)} · ${esc(p.designer)}</p><p class="body-sm">${esc(p.title)}</p>
         <p class="caption">${m.off ? `<span class="strike t2">${eur(p.price)}</span> <span class="accent">${eur(p.price - m.off)}</span>` : eur(p.price)}</p></div></div>
       <dl class="summary__rows">
         <div class="summary__row"><dt>Subtotal</dt><dd>${eur(p.price)}</dd></div>
-        ${m.off ? `<div class="summary__row summary__row--offer ${pending ? "is-pending" : ""}"><dt>First-order offer · −20%</dt><dd>−${eur(m.off)}</dd></div>` : ""}
-        <div class="summary__row"><dt>${m.delLabel}</dt><dd>${m.delText}</dd></div>
+        ${m.off ? `<div class="summary__row summary__row--offer ${pending ? "is-pending" : ""}"><dt>${offLabel}</dt><dd>−${eur(m.off)}</dd></div>` : ""}
+        ${m.rows.map(([k, v]) => `<div class="summary__row"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
         <div class="summary__row"><dt>VAT</dt><dd>Included</dd></div>
       </dl>
       <div class="summary__total"><span>Total</span><span class="price-lg">${m.totalText}</span></div>
@@ -98,21 +116,21 @@
         ${fieldHTML("c-first", "First name", c.first, { ac: "given-name" })}
         ${fieldHTML("c-last", "Last name", c.last, { ac: "family-name" })}
       </div>
-      <p class="caption t2 mt-24">Demo tip: any email counts as a new customer. Use an email containing “returning” to see the not-eligible state.</p>
+      <p class="caption t2 mt-24">Demo tip: any email counts as a new customer. Use an email containing “returning” to see the returning-customer state; subscribe in the footer to see the 15% subscriber offer chosen instead.</p>
       <div class="btn-row mt-32"><button class="btn btn--primary" type="submit">Continue to delivery</button><a class="link" href="cart.html">Back to cart</a></div></form>`;
   }
 
   function offerAlert() {
     const p = byId(co.id);
     if (!p.offer) return "";
-    if (co.offer === "applied") return alertBox({ type: "success", title: "First-order offer applied", body: `${esc(co.contact.email)} is a new customer: −20% on ${esc(p.title)}.` });
-    if (co.offer === "not-eligible") return alertBox({ type: "info", title: "First-order offer not available", body: `${esc(co.contact.email)} has ordered with us before, so the −20% offer doesn't apply. The total is now ${eur(p.price + (money().delKnown ? money().del : 0))}${money().delKnown ? "" : " + delivery"}. Not the right email? <button type="button" class="link link--sm" data-go="contact" style="min-height:0">Change email</button>` });
+    if (co.offer === "applied") return alertBox({ type: "success", title: "First-order offer (20%) applied", body: `${esc(co.contact.email)} is a new customer. We selected the highest available discount automatically; offers are not combined.` });
+    if (co.offer === "sub") return alertBox({ type: "success", title: "Subscriber offer (15%) applied", body: `${esc(co.contact.email)} has ordered before, so the first-order offer doesn't apply. We applied your subscriber offer instead: the highest discount available to you.` });
+    if (co.offer === "not-eligible") return alertBox({ type: "info", title: "No offer applies to this order", body: `${esc(co.contact.email)} has ordered with us before, so the −20% first-order offer doesn't apply. Subscribers get 15% on a next eligible purchase. Not the right email? <button type="button" class="link link--sm" data-go="contact" style="min-height:0">Change email</button>` });
     return "";
   }
 
   function deliveryHTML() {
     const d = co.delivery, m = money();
-    const known = d.country === "Spain";
     return `<form id="f-delivery" novalidate><div id="errsum" hidden></div>
       ${offerAlert() ? `<div class="mb-24">${offerAlert()}</div>` : ""}
       <h1 class="h3">Delivery address</h1>
@@ -129,9 +147,10 @@
       </div>
       <h2 class="h3 mt-40" id="dm-title">Delivery method</h2>
       <div class="mt-24" role="radiogroup" aria-labelledby="dm-title">
-        <div class="radio-card" role="radio" tabindex="${d.method === "white" ? 0 : -1}" aria-checked="${d.method === "white"}" data-method="white"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">White-glove delivery</span><span class="radio-card__price">${known ? "€180" : "Calculated at checkout"}</span></div>
-          <p class="radio-card__body">${known ? "Crated, insured and placed in the room you choose. Spain: 7 to 10 days. We call the day before to agree a time. Illustrative price." : `Crated, insured and placed in the room you choose. ${esc(d.country)}: price and timing calculated for your address (to be confirmed).`}</p></div>
-        <div class="radio-card" role="radio" tabindex="${d.method === "collect" ? 0 : -1}" aria-checked="${d.method === "collect"}" data-method="collect"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Collect from the warehouse</span><span class="radio-card__price">Free</span></div>
+        <div class="radio-card" role="radio" tabindex="${d.method === "ship" ? 0 : -1}" aria-checked="${d.method === "ship"}" data-method="ship"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Insured crate shipping</span><span class="radio-card__price">${m.q ? eur(m.q.price) : "Quote by email"}</span></div>
+          <p class="radio-card__body">${m.q ? `Crated and insured for the full price until you sign the delivery note. ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time. Illustrative tariff.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
+        ${d.method === "ship" && m.q ? `<div class="radio-card__extra" style="margin:12px 0 0 0;padding:0 20px"><label class="check"><input type="checkbox" id="d-white" ${d.white ? "checked" : ""}><span><strong style="font-weight:500">Add white-glove · +${eur(m.q.wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away.</span></span></label>${m.q.customs ? `<p class="caption mt-8">Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}</div>` : ""}
+        <div class="radio-card mt-16" role="radio" tabindex="${d.method === "collect" ? 0 : -1}" aria-checked="${d.method === "collect"}" data-method="collect"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Collect from the warehouse</span><span class="radio-card__price">Free</span></div>
           <p class="radio-card__body">By appointment in Valencia (concept address). We wrap the piece for your car.</p></div>
       </div>
       <div class="btn-row mt-32"><button class="btn btn--primary" type="submit">Continue to payment</button><button type="button" class="link" data-go="contact">Back to contact</button></div></form>`;
@@ -152,7 +171,7 @@
       <div class="mt-24" role="radiogroup" aria-labelledby="pm-title">
         ${opt("card", "Credit / debit card", "Visa, Mastercard.", cardFields)}
         <div class="mt-16"></div>${opt("apple", "Apple Pay", "Pay with Apple Pay on a supported device.")}
-        <div class="mt-16"></div>${opt("bank", "Bank transfer", "We email the bank details after you place the order. Payment window and reservation terms: to be confirmed.")}
+        <div class="mt-16"></div>${opt("bank", "SEPA bank transfer", "Recommended for amounts above €3,000, where card limits often block the payment. We email the bank details after you place the order; the piece stays held for you. Payment window: to be confirmed.")}
       </div>
       <p class="caption t2 mt-24">Concept prototype. No real payment is processed.</p>
       <div class="btn-row mt-32"><button class="btn btn--primary" type="submit">Review order</button><button type="button" class="link" data-go="delivery">Back to delivery</button></div></form>`;
@@ -188,9 +207,14 @@
         <p>${esc(c.first)} ${esc(c.last)}</p><p>${esc(c.email)} · ${esc(d.phone)}</p></div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Delivery</p><button class="link" data-go="delivery" aria-label="Edit delivery">Edit</button></div>
         <p>${d.method === "collect" ? "Collect from the Valencia warehouse, by appointment · Free" : `${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}`}</p>
-        ${d.method === "collect" ? "" : `<p>White-glove delivery · ${d.country === "Spain" ? "€180 (illustrative) · 7 to 10 days" : "price calculated for your address"}</p>`}</div>
+        ${d.method === "collect" ? "" : `<p>${m.q ? `Insured crate shipping · ${eur(m.q.price)} · ${m.q.days}${d.white ? ` · white-glove +${eur(m.q.wg)}` : ""}` : "Quote by email"}</p>`}</div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Payment</p><button class="link" data-go="payment" aria-label="Edit payment">Edit</button></div><p>${payText()}</p></div>
-      <p class="caption t2" style="border-top:1px solid var(--border);padding-top:20px">By placing the order you agree to the terms of sale (concept). Returns within 14 days if the piece differs from the condition report.</p>
+      <ul class="trust-block">
+        <li>${icon("checkCircle")}<span><strong>14 days to return</strong><br><span class="t2">EU right of withdrawal from delivery. If the piece differs from the condition report, we collect it at no cost.</span></span></li>
+        <li>${icon("checkCircle")}<span><strong>Insured for ${eur(m.p.price)}</strong><br><span class="t2">Full value covered in transit until you sign the delivery note.</span></span></li>
+        <li>${icon("checkCircle")}<span><strong>Large amount?</strong><br><span class="t2">Pay by SEPA bank transfer; cards often block payments above €3,000. ${co.payment.method === "bank" ? "You chose bank transfer." : `<button type="button" class="link link--sm" data-go="payment" style="min-height:0">Switch to bank transfer</button>`}</span></span></li>
+      </ul>
+      <p class="caption t2">By placing the order you agree to the terms of sale (concept terms; return and insurance conditions to be confirmed).</p>
       <div class="btn-row mt-24"><button class="btn btn--primary ${processing ? "is-loading" : ""}" data-place ${processing || review.phase === "network" ? "disabled" : ""}>${m.delKnown ? `Place order · ${eur(m.total)}` : "Place order"}</button><button class="link" data-go="payment">Back to payment</button></div>`;
   }
 
@@ -257,7 +281,8 @@
         if (!ok) return;
         co.contact = { email: $("#c-email").value.trim(), first: $("#c-first").value.trim(), last: $("#c-last").value.trim() };
         const p = byId(co.id);
-        co.offer = !p.offer ? "none" : (store.state.firstOrderUsed || /returning|repeat/i.test(co.contact.email)) ? "not-eligible" : "applied";
+        const returning = store.state.firstOrderUsed || /returning|repeat/i.test(co.contact.email);
+        co.offer = !p.offer ? "none" : !returning ? "applied" : store.state.subscribed ? "sub" : "not-eligible";
         co.max = Math.max(co.max, 1); saveCo(); go("delivery");
       });
     }
@@ -266,8 +291,9 @@
         co.delivery = Object.assign(co.delivery, { street: $("#d-street").value, apt: $("#d-apt").value, postcode: $("#d-pc").value, city: $("#d-city").value, country: $("#d-country").value, phone: $("#d-phone").value, notes: $("#d-notes").value });
         saveCo();
       };
-      $("#d-country").addEventListener("change", () => { keep(); const id = "d-country"; render(); $("#" + id).focus(); });
+      $("#d-country").addEventListener("change", () => { keep(); if (COUNTRIES[co.delivery.country]) { store.state.delivery.country = co.delivery.country; store.save(); } const id = "d-country"; render(); $("#" + id).focus(); });
       radioGroup(".radio-card", "method", (v) => { keep(); co.delivery.method = v; saveCo(); render(); $(`[data-method="${v}"]`).focus(); });
+      const wgc = $("#d-white"); wgc && wgc.addEventListener("change", () => { keep(); co.delivery.white = wgc.checked; store.state.delivery.white = wgc.checked; store.save(); saveCo(); render(); $("#d-white").focus(); });
       $("#f-delivery").addEventListener("submit", (e) => {
         e.preventDefault(); keep();
         const ctry = $("#d-country").value;
@@ -277,7 +303,7 @@
           [$("#d-city"), v => v ? null : "Enter the city.", "City"],
           [$("#d-country"), v => COUNTRIES[v] ? null : "We deliver to Spain, France, Germany and Switzerland. Contact us for a quote, or choose collection.", "Country"],
           [$("#d-phone"), v => !v ? "Enter a phone number for the courier." : v.replace(/[^\d]/g, "").length < 8 ? "Enter a full phone number, like +34 600 000 000." : null, "Phone"]
-        ].filter(([inp]) => co.delivery.method === "white" || inp.id === "d-phone" || inp.id === "d-country" && false), errsum);
+        ].filter(([inp]) => co.delivery.method === "ship" || inp.id === "d-phone"), errsum);
         if (!ok) return;
         if (co.delivery.method === "collect" && !COUNTRIES[ctry]) co.delivery.country = ctry;
         co.max = Math.max(co.max, 2); saveCo(); go("payment");
@@ -337,11 +363,12 @@
     const o = {
       ref: `R&F-ORD-${p.ref.split("-")[1]}-01`, first: co.contact.first, email: co.contact.email, method: co.payment.method, last4: co.payment.last4,
       collect: d.method === "collect",
-      delivery: d.method === "collect" ? "Collection from the Valencia warehouse, by appointment. Free." : `White-glove delivery to ${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}${d.country !== "Spain" ? ", " + esc(d.country) : ""}.<br>${d.country === "Spain" ? "Estimated 7 to 10 days. We call you the day before to agree a time." : "We email the delivery price and timing for your address (to be confirmed)."}`
+      delivery: d.method === "collect" ? "Collection from the Valencia warehouse, by appointment. Free." : `Insured crate shipping${d.white ? " with white-glove" : ""} to ${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}.<br>${m.q ? `Estimated ${m.q.days}. We call you the day before to agree a time.${m.q.customs ? " Swiss import VAT and duties are charged on delivery." : ""}` : "We email a delivery quote for your address."}`
     };
     const sideHTML = summaryHTML(true);
     s.orders.push({ ref: o.ref, id: p.id, total: m.total, at: Date.now() });
     if (co.offer === "applied") s.firstOrderUsed = true;
+    if (co.offer === "sub") s.subscribed = false; // one-time subscriber code used
     if (!s.sim.sold.includes(p.id)) s.sim.sold.push(p.id);
     s.cart = s.cart.filter(x => x !== p.id); s.reservation = null;
     store.save();

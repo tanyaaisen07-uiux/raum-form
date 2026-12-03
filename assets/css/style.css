@@ -684,3 +684,21 @@ body.has-summary-bar .toast { bottom: 96px; }
 .lightbox__stage { overflow: hidden; }
 .lightbox__stage img { cursor: zoom-in; transition: transform .25s ease; }
 .lightbox__stage img.is-zoomed { transform: scale(2.2); cursor: zoom-out; }
+
+/* ---------- Condition mini scale, delivery calculator, trust block ---------- */
+.cond-mini { border: 1px solid var(--border); padding: 14px 16px; }
+.cond-mini__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cond-mini__head .link { gap: 4px; }
+.cond-mini__bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; }
+.cond-mini__bar button { height: 32px; border: 0; padding: 0; background: var(--border); cursor: pointer; position: relative; font-size: 12px; color: var(--text-2); }
+.cond-mini__bar button.is-on { background: var(--text); color: #fff; }
+.cond-mini__bar button.is-peek { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cond-mini__bar button:hover { filter: brightness(1.15); }
+.mark-line { display: flex; gap: 6px; align-items: center; }
+.mark-line .icon { color: var(--text); }
+.deliv-calc .check { font-size: 14px; }
+.deliv-calc .caption .icon { vertical-align: -3px; }
+.trust-block { border: 1px solid var(--border); background: var(--bg-2); padding: 16px 20px; margin: 8px 0 16px; display: grid; gap: 14px; }
+.trust-block li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; }
+.trust-block .icon { width: 20px; height: 20px; }
+.trust-block strong { font-weight: 500; }
