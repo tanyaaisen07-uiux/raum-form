@@ -43,7 +43,7 @@
         <div><button class="link link--sm" data-remove="${id}" aria-label="Remove ${esc(p.title)} from cart">Remove</button></div>
       </div>
       <div class="cart-item__price">
-        ${blocked ? `<span class="price">${ist === "sold" ? "Sold" : "Unavailable"}</span>` : off ? `<span class="caption t2 strike">${eur(p.price)}</span><span class="now">${eur(p.price - off)}</span><span class="meta accent">${po.kind === "first" ? "First-order offer · −20%" : "Subscriber offer · −15%"}</span>` : `<span class="now">${eur(p.price)}</span>`}
+        ${blocked ? `<span class="price">${ist === "sold" ? "Sold" : "Unavailable"}</span>` : off ? `<span class="caption t2 strike">${eur(p.price)}</span><span class="now">${eur(p.price - off)}</span><span class="meta accent">${po.kind === "first" ? "Welcome offer · −20%" : "Subscriber offer · −15%"}</span>` : `<span class="now">${eur(p.price)}</span>`}
       </div>
     </div>`;
   }
@@ -79,14 +79,14 @@
         <p class="caption">${offs[i].v ? `<span class="strike t2">${eur(p.price)}</span> <span class="accent">${eur(p.price - offs[i].v)}</span>` : eur(p.price)}</p></div></div>`).join("")}
       <dl class="summary__rows">
         <div class="summary__row"><dt>Subtotal</dt><dd>${eur(sub)}</dd></div>
-        ${off ? `<div class="summary__row summary__row--offer ${kind === "first" ? "is-pending" : ""}"><dt>${kind === "first" ? "First-order offer · −20%" : "Subscriber offer · −15%"}</dt><dd>−${eur(off)}</dd></div>` : ""}
+        ${off ? `<div class="summary__row summary__row--offer ${kind === "first" ? "is-pending" : ""}"><dt>${kind === "first" ? "Welcome offer · −20%" : "Subscriber offer · −15%"}</dt><dd>−${eur(off)}</dd></div>` : ""}
         <div class="summary__row"><dt>Crate shipping · ${esc(d.country)}</dt><dd>${eur(ship)}</dd></div>
         ${wg ? `<div class="summary__row"><dt>White-glove</dt><dd>${eur(wg)}</dd></div>` : ""}
         ${qs[0].customs ? `<div class="summary__row"><dt>Swiss import VAT and duties</dt><dd>On delivery</dd></div>` : ""}
         <div class="summary__row"><dt>VAT</dt><dd>Included</dd></div>
       </dl>
       <div class="summary__total"><span>Total</span><span class="price-lg">${eur(total)}</span></div>
-      <p class="summary__note">${off ? (kind === "first" ? `Highest available discount selected automatically: the first-order offer, confirmed with your email at checkout. Without it the total is ${eur(total + off)}. Offers are not combined.` : `Highest available discount selected automatically: your subscriber offer. Offers are not combined.`) : "No hidden costs: this total is what you pay at checkout, before any customs outside the EU."}</p>
+      <p class="summary__note">${off ? (kind === "first" ? `Welcome offer · 20% off, shown before payment. It applies if your email has no completed order with us; we check it at the Contact step. Without it the total is ${eur(total + off)}. Offers are never combined.` : `Subscriber offer · 15% off: you have ordered before, and your active newsletter subscription gives 15% on one eligible purchase. Offers are never combined.`) : "No hidden costs: this total is what you pay at checkout, before any customs outside the EU."}</p>
     </section>` };
   }
 

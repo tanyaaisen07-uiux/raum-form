@@ -698,7 +698,9 @@ body.has-summary-bar .toast { bottom: 96px; }
 .mark-line .icon { color: var(--text); }
 .deliv-calc .check { font-size: 14px; }
 .deliv-calc .caption .icon { vertical-align: -3px; }
-.trust-block { border: 1px solid var(--border); background: var(--bg-2); padding: 16px 20px; margin: 8px 0 16px; display: grid; gap: 14px; }
+.trust-block { border: 1px solid var(--border); background: var(--bg-2); padding: 16px 20px; margin: 8px 0 16px; }
+.trust-block__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.trust-block ul { display: grid; gap: 14px; }
 .trust-block li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; }
 .trust-block .icon { width: 20px; height: 20px; }
 .trust-block strong { font-weight: 500; }

@@ -46,8 +46,8 @@
     if (p.status === "request") return `<p class="price-lg">Price on request</p><p class="caption t2 mt-8">Send an enquiry and we reply within one working day. This piece cannot be reserved or added to the cart.</p>`;
     const po = previewOffer(p), off = offerFor(p, po.rate);
     return `<p class="price-lg">${eur(p.price)}</p>
-      ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the first-order offer · −20%" : "with your subscriber offer · −15%"}</p>
-      <p class="caption t2 mt-4">${po.kind === "first" ? "For new customers, on eligible pieces. Confirmed with your email at checkout." : "Your newsletter offer on this eligible piece."} We apply the highest available discount automatically; offers are not combined.</p>` : ""}
+      ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the welcome offer · −20%" : "with your subscriber offer · −15%"}</p>
+      <p class="caption t2 mt-4">${po.kind === "first" ? "Welcome offer for your first order, on eligible pieces like this one. We confirm it with your email before payment." : "Your newsletter offer: 15% on one eligible purchase while your subscription is active."} Offers are never combined; you always see which one applies and why.</p>` : ""}
       <p class="caption t2 mt-4">Price includes VAT. Sold under the margin scheme for second-hand goods, so VAT is not shown separately (to be confirmed).</p>`;
   }
 

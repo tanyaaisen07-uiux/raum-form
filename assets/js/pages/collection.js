@@ -76,7 +76,7 @@
       </fieldset>
       <fieldset><legend>Availability</legend>
         <label class="check"><input type="checkbox" id="${px}avail" name="avail" ${F.avail ? "checked" : ""}><span>Available now</span><span class="check__count">${availN}</span></label>
-        <label class="check"><input type="checkbox" id="${px}offer" name="offer" ${F.offer ? "checked" : ""}><span>First-order offer</span><span class="check__count">${offerN}</span></label>
+        <label class="check"><input type="checkbox" id="${px}offer" name="offer" ${F.offer ? "checked" : ""}><span>Welcome offer</span><span class="check__count">${offerN}</span></label>
       </fieldset>`;
   }
 
@@ -123,7 +123,7 @@
     if (f.material) c.push(["material", f.material]);
     if (f.min || f.max) c.push(["price", `${f.min ? eur(f.min) : "€0"} to ${f.max ? eur(f.max) : "any"}`]);
     if (f.avail) c.push(["avail", "Available now"]);
-    if (f.offer) c.push(["offer", "First-order offer"]);
+    if (f.offer) c.push(["offer", "Welcome offer"]);
     return c;
   }
   function removeChip(k) {

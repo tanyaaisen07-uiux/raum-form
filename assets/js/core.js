@@ -128,7 +128,7 @@
   function previewOffer(p) {
     if (!p || !p.offer || !p.price) return { kind: null, rate: 0 };
     if (!state.firstOrderUsed) return { kind: "first", rate: OFFER_RATE, pending: true };
-    if (state.subscribed) return { kind: "sub", rate: SUB_RATE };
+    if (state.subscribed && !state.subCodeUsed) return { kind: "sub", rate: SUB_RATE };
     return { kind: null, rate: 0 };
   }
 
@@ -314,7 +314,7 @@
         <p class="card__designer">${esc(p.designer)}</p>
         <p class="card__dims">${esc(p.dims)}</p>
         ${priceLine(p, st)}
-        ${showOffer ? `<p class="card__offer">First-order offer · −20%</p>` : ""}
+        ${showOffer ? `<p class="card__offer">Welcome offer · −20%</p>` : ""}
       </div></article>`;
   }
 

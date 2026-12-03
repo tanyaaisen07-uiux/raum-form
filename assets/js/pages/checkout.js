@@ -67,12 +67,12 @@
   function summaryHTML(done) {
     const m = money(); const p = m.p;
     const pending = co.offer === "pending" && m.oi.kind === "first";
-    const offLabel = m.oi.kind === "sub" ? "Subscriber offer · −15%" : "First-order offer · −20%";
+    const offLabel = m.oi.kind === "sub" ? "Subscriber offer · −15%" : "Welcome offer · −20%";
     const note = done ? (m.off ? `Paid · ${m.oi.kind === "sub" ? "subscriber" : "first-order"} offer used. Offers are not combined.` : "Paid. Offers are not combined.")
-      : co.offer === "applied" ? `First-order offer (20%) applied: the highest available discount, selected automatically. Offers are not combined.`
-      : co.offer === "sub" ? `Subscriber offer (15%) applied: the highest discount available to you, selected automatically.`
-      : co.offer === "not-eligible" ? `No offer applies to this order. Offers are not combined.`
-      : m.off ? `Highest available discount selected automatically; confirmed with your email at the Contact step. Without it the total is ${m.delKnown ? eur(m.total + m.off) : eur(p.price) + " + delivery"}.` : "Offers are not combined.";
+      : co.offer === "applied" ? `Welcome offer applied · 20% off. Reason: no completed order for this email. Offers are never combined.`
+      : co.offer === "sub" ? `Subscriber offer applied · 15% off. Reason: you have ordered before; your active subscription gives 15% on one eligible purchase.`
+      : co.offer === "not-eligible" ? `No offer on this order: this email has a completed order and no active subscriber code.`
+      : m.off ? `Welcome offer · 20% off if your email has no completed order; we confirm it at the Contact step, before payment. Without it the total is ${m.delKnown ? eur(m.total + m.off) : eur(p.price) + " + delivery"}.` : "Offers are never combined.";
     return `<section class="summary" aria-labelledby="sum-title"><h2 class="h3" id="sum-title">Your order</h2>
       <div class="summary__piece"><img src="${p.card}" alt=""><div><p class="meta t2">${esc(p.ref)} · ${esc(p.designer)}</p><p class="body-sm">${esc(p.title)}</p>
         <p class="caption">${m.off ? `<span class="strike t2">${eur(p.price)}</span> <span class="accent">${eur(p.price - m.off)}</span>` : eur(p.price)}</p></div></div>
@@ -112,7 +112,7 @@
     return `<form id="f-contact" novalidate><div id="errsum" hidden></div>
       <h1 class="h3">Contact</h1>
       <div class="form-grid mt-24">
-        <div class="span-2">${fieldHTML("c-email", "Email", c.email, { type: "email", ac: "email", help: "For your order confirmation. We also use it to confirm the first-order offer." })}</div>
+        <div class="span-2">${fieldHTML("c-email", "Email", c.email, { type: "email", ac: "email", help: "For your order confirmation. We also use it to check the welcome offer: it applies if this email has no completed order with us." })}</div>
         ${fieldHTML("c-first", "First name", c.first, { ac: "given-name" })}
         ${fieldHTML("c-last", "Last name", c.last, { ac: "family-name" })}
       </div>
@@ -123,9 +123,9 @@
   function offerAlert() {
     const p = byId(co.id);
     if (!p.offer) return "";
-    if (co.offer === "applied") return alertBox({ type: "success", title: "First-order offer (20%) applied", body: `${esc(co.contact.email)} is a new customer. We selected the highest available discount automatically; offers are not combined.` });
-    if (co.offer === "sub") return alertBox({ type: "success", title: "Subscriber offer (15%) applied", body: `${esc(co.contact.email)} has ordered before, so the first-order offer doesn't apply. We applied your subscriber offer instead: the highest discount available to you.` });
-    if (co.offer === "not-eligible") return alertBox({ type: "info", title: "No offer applies to this order", body: `${esc(co.contact.email)} has ordered with us before, so the −20% first-order offer doesn't apply. Subscribers get 15% on a next eligible purchase. Not the right email? <button type="button" class="link link--sm" data-go="contact" style="min-height:0">Change email</button>` });
+    if (co.offer === "applied") return alertBox({ type: "success", title: "Welcome offer applied · 20% off", body: `Reason: ${esc(co.contact.email)} has no completed order with us, and ${esc(p.title)} is an eligible piece. Offers are never combined.` });
+    if (co.offer === "sub") return alertBox({ type: "success", title: "Subscriber offer applied · 15% off", body: `Reason: ${esc(co.contact.email)} has ordered before, so the welcome offer doesn't apply. Your active newsletter subscription gives 15% on one eligible purchase; it is used with this order.` });
+    if (co.offer === "not-eligible") return alertBox({ type: "info", title: "No offer on this order", body: `Reason: ${esc(co.contact.email)} has a completed order with us, so the welcome offer doesn't apply, and there is no active subscriber code. Subscribers get 15% on one eligible purchase. Not the right email? <button type="button" class="link link--sm" data-go="contact" style="min-height:0">Change email</button>` });
     return "";
   }
 
@@ -202,19 +202,22 @@
       <div class="review-sect mt-24"><p class="body" style="font-weight:500">Piece</p>
         <div class="cart-item" style="border:0;padding-bottom:0"><span class="cart-item__img"><img src="${p.card}" alt=""></span>
           <div class="cart-item__info"><p class="meta t2">${esc(p.ref)} · ${esc(p.country)} · ${p.year}</p><p class="title">${esc(p.title)}</p><p class="caption t2">${esc(p.designer)}</p><p class="caption t2">Condition ${p.condition} / 5 · ${CONDITION[p.condition].label}</p></div>
-          <div class="cart-item__price">${m.off ? `<span class="caption t2 strike">${eur(p.price)}</span><span class="now">${eur(p.price - m.off)}</span><span class="meta accent">First-order offer · −20%</span>` : `<span class="now">${eur(p.price)}</span>`}</div></div></div>
+          <div class="cart-item__price">${m.off ? `<span class="caption t2 strike">${eur(p.price)}</span><span class="now">${eur(p.price - m.off)}</span><span class="meta accent">${m.oi.kind === "sub" ? "Subscriber offer · −15%" : "Welcome offer · −20%"}</span>` : `<span class="now">${eur(p.price)}</span>`}</div></div></div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Contact</p><button class="link" data-go="contact" aria-label="Edit contact">Edit</button></div>
         <p>${esc(c.first)} ${esc(c.last)}</p><p>${esc(c.email)} · ${esc(d.phone)}</p></div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Delivery</p><button class="link" data-go="delivery" aria-label="Edit delivery">Edit</button></div>
         <p>${d.method === "collect" ? "Collect from the Valencia warehouse, by appointment · Free" : `${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}`}</p>
         ${d.method === "collect" ? "" : `<p>${m.q ? `Insured crate shipping · ${eur(m.q.price)} · ${m.q.days}${d.white ? ` · white-glove +${eur(m.q.wg)}` : ""}` : "Quote by email"}</p>`}</div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Payment</p><button class="link" data-go="payment" aria-label="Edit payment">Edit</button></div><p>${payText()}</p></div>
-      <ul class="trust-block">
-        <li>${icon("checkCircle")}<span><strong>14 days to return</strong><br><span class="t2">EU right of withdrawal from delivery. If the piece differs from the condition report, we collect it at no cost.</span></span></li>
-        <li>${icon("checkCircle")}<span><strong>Insured for ${eur(m.p.price)}</strong><br><span class="t2">Full value covered in transit until you sign the delivery note.</span></span></li>
-        <li>${icon("checkCircle")}<span><strong>Large amount?</strong><br><span class="t2">Pay by SEPA bank transfer; cards often block payments above €3,000. ${co.payment.method === "bank" ? "You chose bank transfer." : `<button type="button" class="link link--sm" data-go="payment" style="min-height:0">Switch to bank transfer</button>`}</span></span></li>
-      </ul>
-      <p class="caption t2">By placing the order you agree to the terms of sale (concept terms; return and insurance conditions to be confirmed).</p>
+      <section class="trust-block" aria-labelledby="tb-title">
+        <div class="trust-block__head"><h2 id="tb-title" class="body-sm" style="font-weight:500">Before you pay</h2><span class="badge badge--muted">Draft terms · to be confirmed</span></div>
+        <ul>
+          <li>${icon("checkCircle")}<span><strong>If it doesn't suit you</strong><br><span class="t2">14 days to change your mind after delivery: the EU right of withdrawal for consumers buying from a business. If the piece differs from the condition report, we collect it at no cost. Seller status and exact return rules: to be confirmed.</span></span></li>
+          <li>${icon("checkCircle")}<span><strong>If it is damaged in transit</strong><br><span class="t2">Insured in transit up to the order value until delivery is confirmed. Note any damage on the delivery note and send photos within 48 hours; we handle the claim. Insurer, coverage and claim steps: to be confirmed.</span></span></li>
+          <li>${icon("checkCircle")}<span><strong>Safest way to pay a large amount</strong><br><span class="t2">For orders above €3,000 many cards hit their daily limit, so a SEPA bank transfer can be easier. Cards and Apple Pay still work. ${co.payment.method === "bank" ? "You chose bank transfer." : `<button type="button" class="link link--sm" data-go="payment" style="min-height:0">Pay by bank transfer instead</button>`}</span></span></li>
+        </ul>
+      </section>
+      <p class="caption t2">By placing the order you agree to the terms of sale (concept project; draft terms).</p>
       <div class="btn-row mt-24"><button class="btn btn--primary ${processing ? "is-loading" : ""}" data-place ${processing || review.phase === "network" ? "disabled" : ""}>${m.delKnown ? `Place order · ${eur(m.total)}` : "Place order"}</button><button class="link" data-go="payment">Back to payment</button></div>`;
   }
 
@@ -282,7 +285,7 @@
         co.contact = { email: $("#c-email").value.trim(), first: $("#c-first").value.trim(), last: $("#c-last").value.trim() };
         const p = byId(co.id);
         const returning = store.state.firstOrderUsed || /returning|repeat/i.test(co.contact.email);
-        co.offer = !p.offer ? "none" : !returning ? "applied" : store.state.subscribed ? "sub" : "not-eligible";
+        co.offer = !p.offer ? "none" : !returning ? "applied" : (store.state.subscribed && !store.state.subCodeUsed) ? "sub" : "not-eligible";
         co.max = Math.max(co.max, 1); saveCo(); go("delivery");
       });
     }
@@ -368,7 +371,7 @@
     const sideHTML = summaryHTML(true);
     s.orders.push({ ref: o.ref, id: p.id, total: m.total, at: Date.now() });
     if (co.offer === "applied") s.firstOrderUsed = true;
-    if (co.offer === "sub") s.subscribed = false; // one-time subscriber code used
+    if (co.offer === "sub") s.subCodeUsed = true; // subscription stays active; the one-time 15% code is used
     if (!s.sim.sold.includes(p.id)) s.sim.sold.push(p.id);
     s.cart = s.cart.filter(x => x !== p.id); s.reservation = null;
     store.save();
