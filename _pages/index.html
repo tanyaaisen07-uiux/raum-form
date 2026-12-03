@@ -5,8 +5,10 @@ page: home
 scripts: home.js
 -->
 <section class="hero" aria-label="Seasonal offer">
-  <video class="hero__img" id="hero-video" poster="assets/img/lounge-poster.webp" muted loop playsinline preload="metadata" aria-label="Lounge Chair No. 7 in a sunlit concrete room, short video"></video>
-  <button type="button" class="hero__pause" id="hero-pause" hidden>Pause video</button>
+  <div class="hero__media"><picture>
+    <source media="(max-width: 1023px)" srcset="assets/img/hero-m.webp">
+    <img class="hero__img" src="assets/img/hero.webp" alt="Lounge Chair No. 7 in a sunlit concrete room" width="1820" height="910" fetchpriority="high">
+  </picture></div>
   <a class="hero__promo" href="collection.html?offer=1">
     <span class="caption t2">Last days</span>
     <span class="hero__promo-title">Up to <span class="accent">20%</span> off<br>selected pieces</span>

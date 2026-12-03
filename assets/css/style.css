@@ -307,7 +307,10 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ---------- Home ---------- */
 .hero { position: relative; background: var(--bg-img); }
-.hero__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
+.hero__media { overflow: hidden; }
+.hero__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; transform-origin: 62% 55%; animation: hero-zoom 14s cubic-bezier(.25,.1,.25,1) both; }
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .hero__img { animation: none; } }
 .hero__pause { position: absolute; right: var(--margin); bottom: 24px; height: 36px; padding: 0 12px; background: rgba(255,255,255,.9); border: 0; font-size: 12px; font-weight: 500; cursor: pointer; }
 .hero__promo { position: absolute; left: 5.556%; bottom: 9%; width: 320px; background: #fff; padding: 28px; display: flex; flex-direction: column; justify-content: center; text-decoration: none; }
 .hero__promo:hover .hero__promo-cta { text-decoration-thickness: 2px; }
