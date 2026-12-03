@@ -47,7 +47,7 @@
     const po = previewOffer(p), off = offerFor(p, po.rate);
     return `<p class="price-lg">${eur(p.price)}</p>
       ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the welcome offer · −20%" : "with your subscriber offer · −15%"}</p>
-      <p class="caption t2 mt-4">${po.kind === "first" ? "Welcome offer for your first order, on eligible pieces like this one. We confirm it with your email before payment." : "Your newsletter offer: 15% on one eligible purchase while your subscription is active."} Offers are never combined; you always see which one applies and why.</p>` : ""}
+      <p class="caption t2 mt-4">${po.kind === "first" ? "Welcome offer for new customers (your email has no completed order with us), on eligible pieces like this one. We check it at checkout, before payment." : "Your newsletter offer: 15% on one eligible purchase while your subscription is active."} Offers are never combined; you always see which one applies and why.</p>` : ""}
       <p class="caption t2 mt-4">Price includes VAT. Sold under the margin scheme for second-hand goods, so VAT is not shown separately (to be confirmed).</p>`;
   }
 
@@ -191,9 +191,9 @@
     return `<div class="details__block" style="border-top:1px solid var(--border-strong)">
       <p class="caption t2" id="deliv-label">Delivery to</p>
       <div class="chips mt-12" role="radiogroup" aria-labelledby="deliv-label">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${country === c}" data-country="${c}">${c}</button>`).join("")}</div>
-      <p class="body-sm mt-12" aria-live="polite"><strong style="font-weight:500">${eur(q.price)}</strong> · insured crate shipping · ${q.days}</p>
+      <p class="body-sm mt-12" aria-live="polite"><strong style="font-weight:500">${eur(q.price)}</strong> · crate shipping · ${q.days}</p>
       <p class="caption t2 mt-4">Optional white-glove: +${eur(q.wg)} for carrying in, unpacking and taking the crate away. Choose it in the cart.${q.customs ? " Swiss import VAT and duties are charged on delivery and not included." : ""}</p>
-      <p class="caption t2 mt-8">Illustrative tariffs based on the crate (${p.kg} kg). Free collection from Valencia. Other destinations: <a href="contact.html">contact us</a> for a quote.</p>
+      <p class="caption t2 mt-8">Illustrative tariffs based on the crate (${p.kg} kg). Transit insurance: terms to be confirmed. Free collection from Valencia. Other destinations: <a href="contact.html">contact us</a> for a quote.</p>
     </div>`;
   }
 
@@ -247,7 +247,7 @@
         <div class="condition-sect">
           <div>${conditionBlock(p.condition)}
             <p class="body-lg mt-24">${esc(p.conditionText)}</p>
-            <p class="body-sm t2 mt-16">Every mark we found is photographed here. If the piece arrives different from this report, you can return it.</p></div>
+            <p class="body-sm t2 mt-16">Every mark we found is photographed here. If the piece arrives different from this report, we take it back (return terms to be confirmed).</p></div>
           ${p.flaws ? `<div class="flaws">${p.flaws.map((fl, i) => `<figure><button type="button" data-flaw="${i}" aria-label="View flaw photo ${i + 1} full screen: ${esc(fl.caption)}"><img src="${fl.src}" alt="${esc(fl.caption)}" loading="lazy"></button><figcaption>${String(i + 1).padStart(2, "0")} &nbsp;${esc(fl.caption)}</figcaption></figure>`).join("")}</div>`
             : `<div class="side-note"><p class="body-sm">Flaw photos</p><p class="caption t2 mt-8">Close-ups of every mark are added after the team's inspection. Demo listing: photos to be added.</p></div>`}
         </div>

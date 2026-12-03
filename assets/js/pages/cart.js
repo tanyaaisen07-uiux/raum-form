@@ -56,7 +56,7 @@
       <h2 class="h4" id="dc-title">Delivery in a wooden crate</h2>
       <p class="caption t2 mt-4" id="dc-country-l">Ship to</p>
       <div class="chips mt-8" role="radiogroup" aria-labelledby="dc-country-l">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${d.country === c}" data-ship="${c}">${c}</button>`).join("")}</div>
-      <p class="body-sm mt-12"><strong style="font-weight:500">Insured crate shipping · ${eur(ship)}</strong><br><span class="t2">${qs[0].days} · crated and insured in transit (terms to be confirmed)</span></p>
+      <p class="body-sm mt-12"><strong style="font-weight:500">Crate shipping · ${eur(ship)}</strong><br><span class="t2">${qs[0].days} · crated, transit insurance terms to be confirmed</span></p>
       <label class="check mt-8"><input type="checkbox" data-white ${d.white ? "checked" : ""}><span><strong style="font-weight:500">White-glove · +${eur(wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away. Worth it for heavy chairs and sideboards.</span></span></label>
       ${qs[0].customs ? `<p class="caption mt-8">${icon("info", "icon icon--sm")} Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}
       <p class="caption t2 mt-8">Illustrative tariffs, calculated from the crate weight (${items.map(p => p.kg + " kg").join(", ")}). Free collection from Valencia: choose it at checkout. Other countries: <a href="contact.html">contact us</a> for a quote.</p>

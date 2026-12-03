@@ -41,7 +41,7 @@ window.RF_DATA = (function () {
       ],
       makersMark: { found: "Original paper label under the seat: Halvorsen Møbler, Aarhus.", photo: null, archive: "No archive record found yet." },
       provenance: "Bought from the family of the first owner in Aarhus. Original maker's label under the seat. Produced by Halvorsen Møbler, Denmark, 1962.",
-      authenticity: "Attribution is based on the original maker's label under the seat. No certificate of authenticity is available for this piece.",
+      authenticity: "Attribution is based on the original maker's label found under the seat; photo documentation pending. No certificate of authenticity is available for this piece.",
       source: "Source: information supplied by the first owner's family."
     },
     {

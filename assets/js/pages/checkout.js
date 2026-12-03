@@ -68,7 +68,7 @@
     const m = money(); const p = m.p;
     const pending = co.offer === "pending" && m.oi.kind === "first";
     const offLabel = m.oi.kind === "sub" ? "Subscriber offer · −15%" : "Welcome offer · −20%";
-    const note = done ? (m.off ? `Paid · ${m.oi.kind === "sub" ? "subscriber" : "first-order"} offer used. Offers are not combined.` : "Paid. Offers are not combined.")
+    const note = done ? (m.off ? `Paid · ${m.oi.kind === "sub" ? "subscriber" : "welcome"} offer used. Offers are not combined.` : "Paid. Offers are not combined.")
       : co.offer === "applied" ? `Welcome offer applied · 20% off. Reason: no completed order for this email. Offers are never combined.`
       : co.offer === "sub" ? `Subscriber offer applied · 15% off. Reason: you have ordered before; your active subscription gives 15% on one eligible purchase.`
       : co.offer === "not-eligible" ? `No offer on this order: this email has a completed order and no active subscriber code.`
@@ -116,7 +116,7 @@
         ${fieldHTML("c-first", "First name", c.first, { ac: "given-name" })}
         ${fieldHTML("c-last", "Last name", c.last, { ac: "family-name" })}
       </div>
-      <p class="caption t2 mt-24">Demo tip: any email counts as a new customer. Use an email containing “returning” to see the returning-customer state; subscribe in the footer to see the 15% subscriber offer chosen instead.</p>
+      <p class="caption t2 mt-24">Prototype demo shortcut, not a business rule: any email counts as a new customer. Use an email containing “returning” to see the returning-customer state; subscribe in the footer to see the 15% subscriber offer chosen instead.</p>
       <div class="btn-row mt-32"><button class="btn btn--primary" type="submit">Continue to delivery</button><a class="link" href="cart.html">Back to cart</a></div></form>`;
   }
 
@@ -147,8 +147,8 @@
       </div>
       <h2 class="h3 mt-40" id="dm-title">Delivery method</h2>
       <div class="mt-24" role="radiogroup" aria-labelledby="dm-title">
-        <div class="radio-card" role="radio" tabindex="${d.method === "ship" ? 0 : -1}" aria-checked="${d.method === "ship"}" data-method="ship"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Insured crate shipping</span><span class="radio-card__price">${m.q ? eur(m.q.price) : "Quote by email"}</span></div>
-          <p class="radio-card__body">${m.q ? `Crated and insured in transit (insurance terms to be confirmed). ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time. Illustrative tariff.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
+        <div class="radio-card" role="radio" tabindex="${d.method === "ship" ? 0 : -1}" aria-checked="${d.method === "ship"}" data-method="ship"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Crate shipping</span><span class="radio-card__price">${m.q ? eur(m.q.price) : "Quote by email"}</span></div>
+          <p class="radio-card__body">${m.q ? `Crated, with transit insurance (terms to be confirmed). ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time. Illustrative tariff.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
         ${d.method === "ship" && m.q ? `<div class="radio-card__extra" style="margin:12px 0 0 0;padding:0 20px"><label class="check"><input type="checkbox" id="d-white" ${d.white ? "checked" : ""}><span><strong style="font-weight:500">Add white-glove · +${eur(m.q.wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away.</span></span></label>${m.q.customs ? `<p class="caption mt-8">Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}</div>` : ""}
         <div class="radio-card mt-16" role="radio" tabindex="${d.method === "collect" ? 0 : -1}" aria-checked="${d.method === "collect"}" data-method="collect"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Collect from the warehouse</span><span class="radio-card__price">Free</span></div>
           <p class="radio-card__body">By appointment in Valencia (concept address). We wrap the piece for your car.</p></div>
@@ -207,13 +207,13 @@
         <p>${esc(c.first)} ${esc(c.last)}</p><p>${esc(c.email)} · ${esc(d.phone)}</p></div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Delivery</p><button class="link" data-go="delivery" aria-label="Edit delivery">Edit</button></div>
         <p>${d.method === "collect" ? "Collect from the Valencia warehouse, by appointment · Free" : `${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}`}</p>
-        ${d.method === "collect" ? "" : `<p>${m.q ? `Insured crate shipping · ${eur(m.q.price)} · ${m.q.days}${d.white ? ` · white-glove +${eur(m.q.wg)}` : ""}` : "Quote by email"}</p>`}</div>
+        ${d.method === "collect" ? "" : `<p>${m.q ? `Crate shipping · ${eur(m.q.price)} · ${m.q.days}${d.white ? ` · white-glove +${eur(m.q.wg)}` : ""}` : "Quote by email"}</p>`}</div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Payment</p><button class="link" data-go="payment" aria-label="Edit payment">Edit</button></div><p>${payText()}</p></div>
       <section class="trust-block" aria-labelledby="tb-title">
         <div class="trust-block__head"><h2 id="tb-title" class="body-sm" style="font-weight:500">Before you pay</h2><span class="badge badge--muted">Draft terms · to be confirmed</span></div>
         <ul>
           <li>${icon("checkCircle")}<span><strong>If it doesn't suit you</strong><br><span class="t2">14 days to change your mind after delivery: the EU right of withdrawal for consumers buying from a business. If the piece differs from the condition report, we collect it at no cost. Seller status and exact return rules: to be confirmed.</span></span></li>
-          <li>${icon("checkCircle")}<span><strong>If it is damaged in transit</strong><br><span class="t2">Insured in transit up to the order value until delivery is confirmed. Note any damage on the delivery note and send photos within 48 hours; we handle the claim. Insurer, coverage and claim steps: to be confirmed.</span></span></li>
+          <li>${icon("checkCircle")}<span><strong>If it is damaged in transit</strong><br><span class="t2">Planned: transit insurance up to the order value until delivery is confirmed. Note any damage on the delivery note and send photos within 48 hours; we handle the claim. Insurer, coverage and claim steps: to be confirmed.</span></span></li>
           <li>${icon("checkCircle")}<span><strong>Safest way to pay a large amount</strong><br><span class="t2">For orders above €3,000 many cards hit their daily limit, so a SEPA bank transfer can be easier. Cards and Apple Pay still work. ${co.payment.method === "bank" ? "You chose bank transfer." : `<button type="button" class="link link--sm" data-go="payment" style="min-height:0">Pay by bank transfer instead</button>`}</span></span></li>
         </ul>
       </section>
@@ -366,7 +366,7 @@
     const o = {
       ref: `R&F-ORD-${p.ref.split("-")[1]}-01`, first: co.contact.first, email: co.contact.email, method: co.payment.method, last4: co.payment.last4,
       collect: d.method === "collect",
-      delivery: d.method === "collect" ? "Collection from the Valencia warehouse, by appointment. Free." : `Insured crate shipping${d.white ? " with white-glove" : ""} to ${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}.<br>${m.q ? `Estimated ${m.q.days}. We call you the day before to agree a time.${m.q.customs ? " Swiss import VAT and duties are charged on delivery." : ""}` : "We email a delivery quote for your address."}`
+      delivery: d.method === "collect" ? "Collection from the Valencia warehouse, by appointment. Free." : `Crate shipping${d.white ? " with white-glove" : ""} to ${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}.<br>${m.q ? `Estimated ${m.q.days}. We call you the day before to agree a time.${m.q.customs ? " Swiss import VAT and duties are charged on delivery." : ""}` : "We email a delivery quote for your address."}`
     };
     const sideHTML = summaryHTML(true);
     s.orders.push({ ref: o.ref, id: p.id, total: m.total, at: Date.now() });
