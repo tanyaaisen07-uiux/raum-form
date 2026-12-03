@@ -702,3 +702,12 @@ body.has-summary-bar .toast { bottom: 96px; }
 .trust-block li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; }
 .trust-block .icon { width: 20px; height: 20px; }
 .trust-block strong { font-weight: 500; }
+.more-info { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.more-info summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 48px; font-size: 15px; font-weight: 500; }
+.more-info summary::-webkit-details-marker { display: none; }
+.more-info summary .icon { width: 18px; height: 18px; transition: transform .2s; }
+.more-info[open] summary .icon { transform: rotate(45deg); }
+.more-info__body { padding-bottom: 8px; }
+.more-info__item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: 12px 0; cursor: pointer; font-size: 14px; }
+.more-info__item:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.more-info__item strong { font-weight: 500; font-size: 15px; }

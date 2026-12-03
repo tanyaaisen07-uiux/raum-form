@@ -3,11 +3,11 @@ window.RF_DATA = (function () {
   const IMG = "assets/img/";
 
   const CONDITION = {
-    1: { label: "Needs restoration", note: "Structural or surface work needed before use." },
-    2: { label: "Significant wear", note: "Visible wear and repairs; sound but clearly used." },
-    3: { label: "Good vintage condition", note: "Normal wear for its age. Stable, clean, ready to use." },
-    4: { label: "Very good condition", note: "Light wear only, close inspection needed to see it." },
-    5: { label: "Excellent vintage condition", note: "Hardly any signs of use for its age." }
+    1: { label: "Needs restoration", note: "Structural or surface work needed before use.", buyer: "Plan for professional restoration before daily use. Priced with that in mind." },
+    2: { label: "Significant wear", note: "Visible wear and repairs; sound but clearly used.", buyer: "Clear signs of use and past repairs. Sound, but its history shows." },
+    3: { label: "Good vintage condition", note: "Normal wear for its age. Stable, clean, ready to use.", buyer: "Visible signs of use, fully functional." },
+    4: { label: "Very good condition", note: "Light wear only, close inspection needed to see it.", buyer: "Light wear you notice only up close. Ready to use as it is." },
+    5: { label: "Excellent vintage condition", note: "Hardly any signs of use for its age.", buyer: "Close to original for its age. Ready to use as it is." }
   };
 
   const products = [

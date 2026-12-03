@@ -77,17 +77,20 @@
   }
 
   function secondary(noEnquire) {
-    return `<div class="secondary-actions mt-12">
-      ${noEnquire ? "" : `<button type="button" class="link" data-act="enquire">Ask a specialist</button>`}
-      <button type="button" class="link" data-act="video">Request a video viewing</button>
-      <button type="button" class="link" data-act="share">Share with your designer</button></div>`;
+    return `<details class="more-info mt-16">
+      <summary>Need more information?${icon("plus")}</summary>
+      <div class="more-info__body">
+        ${noEnquire ? "" : `<button type="button" class="more-info__item" data-act="enquire"><strong>Ask a specialist</strong><span class="t2">Questions about condition, history or fit. Reply within one working day.</span></button>`}
+        <button type="button" class="more-info__item" data-act="video"><strong>Request a video viewing</strong><span class="t2">A live call from the warehouse, about 15 minutes, free.</span></button>
+        <button type="button" class="more-info__item" data-act="share"><strong>Share with your designer</strong><span class="t2">Send this piece to your interior designer or partner.</span></button>
+      </div></details>`;
   }
 
   function inspectionHTML() {
     const mm = p.makersMark;
     const rows = [
       { title: "Authenticity and maker's mark", state: mm ? "Partly documented" : "Pending",
-        body: mm ? `<p>${esc(mm.found)}</p><p class="t2 mt-8">Photo of the label: to be added (demo). ${esc(mm.archive)}</p>` : `<p class="t2">To be confirmed after the team's inspection. We never guess an attribution (demo listing).</p>` },
+        body: mm ? `<p>${esc(mm.found)}</p><p class="t2 mt-8">Photo documentation pending. ${esc(mm.archive)}</p>` : `<p class="t2">To be confirmed after the team's inspection. We never guess an attribution (demo listing).</p>` },
       { title: "Flaw map", state: p.flaws ? `${p.flaws.length} marks documented` : "Pending",
         body: p.flaws ? `<ol class="flaw-list">${p.flaws.map((f, i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${esc(f.caption)}</strong><br><span class="t2">${esc(f.where)}</span></span><button type="button" class="link link--sm" data-flaw="${i}">View photo</button></li>`).join("")}</ol><a class="link link--sm" href="#dimensions">See them on the drawing</a>` : `<p class="t2">Close-ups of every mark and their position on the piece are added after inspection (demo listing).</p>` },
       { title: "Crated size and weight", state: "Illustrative",
@@ -141,7 +144,7 @@
   }
 
   function conditionDialog(opener) {
-    const rows = [5, 4, 3, 2, 1].map(g => `<li class="${g === p.condition ? "is-current" : ""}"><span class="num">${g}</span><span><strong>${CONDITION[g].label}</strong>${g === p.condition ? " · this piece" : ""}<br><span class="t2">${CONDITION[g].note}</span></span></li>`).join("");
+    const rows = [5, 4, 3, 2, 1].map(g => `<li class="${g === p.condition ? "is-current" : ""}"><span class="num">${g}</span><span><strong>${CONDITION[g].label}</strong>${g === p.condition ? " · this piece" : ""}<br><span>${CONDITION[g].buyer}</span> <span class="t2">${CONDITION[g].note}</span></span></li>`).join("");
     const { el, close } = overlay(`<div class="scrim scrim--center"><div class="dialog" aria-labelledby="cd-title">
       <div class="dialog__head"><h2 class="h3" id="cd-title">Condition ${p.condition} / 5 · ${CONDITION[p.condition].label}</h2><button class="icon-btn" data-close aria-label="Close">${icon("close")}</button></div>
       <div class="dialog__body"><p class="t2 body-sm">One scale for every piece. Our team assigns the final grade after inspection; we never use “as new”.</p>
@@ -199,8 +202,8 @@
     return `<div class="cond-mini">
       <div class="cond-mini__head"><span class="body-sm" style="font-weight:500">Condition ${p.condition} / 5</span><button type="button" class="link link--sm" data-act="cond">Full scale ${icon("info", "icon icon--sm")}</button></div>
       <div class="cond-mini__bar" role="radiogroup" aria-label="Condition scale, tap a grade to read what it means">${[1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" aria-checked="${i === g}" class="${i <= p.condition ? "is-on" : ""} ${i === g ? "is-peek" : ""}" data-grade="${i}" aria-label="${i}: ${CONDITION[i].label}${i === p.condition ? ", this piece" : ""}"><span>${i}</span></button>`).join("")}</div>
-      <p class="caption mt-8" aria-live="polite"><strong style="font-weight:500">${g} · ${c.label}${g === p.condition ? " · this piece" : ""}</strong><br><span class="t2">${c.note}</span></p>
-      ${p.makersMark ? `<p class="caption mt-8 mark-line">${icon("checkCircle", "icon icon--sm")}<span>Maker's label found under the seat · photo to be added</span></p>` : `<p class="caption t2 mt-8">Maker's mark: checked during inspection (demo listing)</p>`}
+      <p class="caption mt-8" aria-live="polite"><strong style="font-weight:500">Grade ${g} · ${c.label}${g === p.condition ? " · this piece" : ""}</strong><br>What it means for you: ${c.buyer}</p>
+      ${p.makersMark ? `<p class="caption mt-8 mark-line">${icon("checkCircle", "icon icon--sm")}<span>Maker's label found under the seat. Photo documentation pending.</span></p>` : `<p class="caption t2 mt-8">Maker's mark: checked during inspection (demo listing)</p>`}
     </div>`;
   }
 
