@@ -1,4 +1,13 @@
 (function () {
+  const v = document.getElementById("hero-video"), btn = document.getElementById("hero-pause");
+  if (v) {
+    v.src = "assets/video/lounge" + (matchMedia("(max-width: 1023px)").matches ? "-960" : "") + ".mp4";
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { v.autoplay = true; v.play().catch(() => {}); }
+    btn.hidden = false;
+    const label = () => { btn.textContent = v.paused ? "Play video" : "Pause video"; };
+    v.addEventListener("play", label); v.addEventListener("pause", label); label();
+    btn.addEventListener("click", () => v.paused ? v.play() : v.pause());
+  }
   const { $, products, designers, card, esc } = window.RF;
   const pick = ["lounge-chair-no-7", "sofa-lunde", "globe-floor-lamp", "pedestal-table-rund"];
   function render() {

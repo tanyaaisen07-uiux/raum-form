@@ -317,7 +317,7 @@
   function protoPanel() {
     const btn = document.createElement("button");
     btn.className = "proto-btn"; btn.type = "button"; btn.setAttribute("aria-expanded", "false");
-    btn.textContent = "Prototype controls";
+    btn.innerHTML = '<span class="hide-mobile">Prototype controls</span><span class="show-mobile">Demo</span>'; btn.setAttribute("aria-label", "Prototype controls");
     document.body.appendChild(btn);
     let panel = null;
     function render() {

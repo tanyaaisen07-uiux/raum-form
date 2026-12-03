@@ -9,16 +9,21 @@
   document.title = `${p.title} · ${p.designer} · Raum & Form`;
   let country = "Spain";
 
+  const vsrc = (base) => base + (matchMedia("(max-width: 1023px)").matches ? "-960.mp4" : ".mp4");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function galleryHTML() {
     const imgs = p.images;
     const n = imgs.length;
+    const photos = imgs.filter(im => !im.video).length, videos = n - photos;
     const items = imgs.map((im, i) => {
-      const cls = n === 1 ? "gallery__item--single" : im.kind === "main" ? "gallery__item--main" : im.kind === "wide" ? "gallery__item--wide" : "";
-      return `<button type="button" class="gallery__item ${cls}" data-open="${i}" aria-label="View photo ${i + 1} of ${n} full screen: ${esc(im.alt)}">
-        <img src="${im.src}" alt="${esc(im.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+      const cls = im.kind === "main" ? "gallery__item--main" : im.kind === "wide" ? "gallery__item--wide" : "";
+      const media = im.video
+        ? `<video src="${vsrc(im.video)}" poster="${im.poster}" muted loop playsinline preload="none" ${reduce ? "" : "autoplay"} aria-hidden="true"></video><span class="gallery__tag">Video</span>`
+        : `<img src="${im.src}" alt="${esc(im.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`;
+      return `<button type="button" class="gallery__item ${cls}" data-open="${i}" aria-label="View ${im.video ? "video" : "photo"} ${i + 1} of ${n} full screen: ${esc(im.alt)}">${media}
         ${i === 0 ? `<span class="gallery__open">1 / ${n} · View full screen</span>` : ""}</button>`;
     }).join("");
-    return `<div class="gallery" aria-label="Photos">${items}<p class="gallery__note">${n} ${n === 1 ? "photo" : "photos"} · Click any image to view it full screen${n === 1 ? ". Full photo set is added after inspection (demo)." : ""}</p></div>`;
+    return `<div class="gallery" aria-label="Photos">${items}<p class="gallery__note">${photos} photos${videos ? ` · ${videos} video` : ""} · Click any image to view it full screen</p></div>`;
   }
 
   function statusLine(st) {
@@ -136,12 +141,14 @@
     let i = start;
     const { el, close } = overlay(`<div class="lightbox" aria-labelledby="lb-title">
       <div class="lightbox__top"><p id="lb-title" class="body-sm"><span data-i></span> · ${esc(p.title)}</p><button class="icon-btn" data-close aria-label="Close full screen view">${icon("close")}</button></div>
-      <div class="lightbox__stage"><img data-img alt="">
+      <div class="lightbox__stage"><img data-img alt=""><video data-vid muted loop playsinline controls hidden></video>
         ${list.length > 1 ? `<button class="lightbox__nav lightbox__nav--prev" data-nav="-1" aria-label="Previous photo">${icon("left")}</button><button class="lightbox__nav lightbox__nav--next" data-nav="1" aria-label="Next photo">${icon("right")}</button>` : ""}</div>
-      ${list.length > 1 ? `<div class="lightbox__thumbs">${list.map((im, k) => `<button data-k="${k}" aria-label="Photo ${k + 1}"><img src="${im.src}" alt=""></button>`).join("")}</div>` : ""}
+      ${list.length > 1 ? `<div class="lightbox__thumbs">${list.map((im, k) => `<button data-k="${k}" aria-label="${im.video ? "Video" : "Photo"} ${k + 1}"><img src="${im.src || im.poster}" alt=""></button>`).join("")}</div>` : ""}
     </div>`, { label: "Photo viewer", returnFocus: opener });
     const show = () => {
-      $("[data-img]", el).src = list[i].src; $("[data-img]", el).alt = list[i].alt || list[i].caption || "";
+      const it = list[i], img = $("[data-img]", el), vid = $("[data-vid]", el);
+      if (it.video) { img.hidden = true; vid.hidden = false; vid.poster = it.poster; vid.src = vsrc(it.video); vid.setAttribute("aria-label", it.alt); if (!reduce) vid.play().catch(() => {}); }
+      else { vid.pause(); vid.hidden = true; vid.removeAttribute("src"); img.hidden = false; img.src = it.src; img.alt = it.alt || it.caption || ""; }
       $("[data-i]", el).textContent = `${i + 1} / ${list.length}`;
       $$("[data-k]", el).forEach(b => b.setAttribute("aria-current", String(+b.dataset.k === i)));
     };

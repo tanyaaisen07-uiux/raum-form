@@ -22,11 +22,12 @@ window.RF_DATA = (function () {
         { src: IMG + "lounge-1.webp", kind: "main", alt: "Lounge Chair No. 7, three-quarter view in daylight" },
         { src: IMG + "lounge-2.webp", alt: "Lounge Chair No. 7, front view" },
         { src: IMG + "lounge-3.webp", alt: "Lounge Chair No. 7, back view" },
-        { src: IMG + "lounge-4.webp", alt: "Lounge Chair No. 7, seat cushions close-up" },
-        { src: IMG + "lounge-5.webp", alt: "Lounge Chair No. 7, side view" },
-        { src: IMG + "lounge-6.webp", kind: "wide", alt: "Lounge Chair No. 7, full side view" },
-        { src: IMG + "lounge-7.webp", alt: "Lounge Chair No. 7, armrest and leather detail" },
-        { src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, armrest detail" }
+        { src: IMG + "lounge-4.webp", alt: "Lounge Chair No. 7, seat and back cushions close-up" },
+        { src: IMG + "lounge-5.webp", alt: "Lounge Chair No. 7, side view by the window" },
+        { src: IMG + "lounge-6.webp", kind: "wide", alt: "Lounge Chair No. 7 from behind in the warehouse" },
+        { src: IMG + "lounge-7.webp", alt: "Lounge Chair No. 7, armrest and front leg detail" },
+        { src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" },
+        { video: "assets/video/lounge", poster: IMG + "lounge-poster.webp", kind: "wide", alt: "Lounge Chair No. 7, short video in changing daylight" }
       ],
       about: [
         "Erik Halvorsen drew the No. 7 for a small Aarhus workshop in 1962: a low, deep seat on a slim teak frame, with loose cognac leather cushions.",
@@ -49,7 +50,12 @@ window.RF_DATA = (function () {
       dims: "W 210 × D 86 × H 78 cm", dimsFull: "W 210 × D 86 × H 78 cm, seat 42 cm",
       price: 4800, status: "available", offer: false, added: 7, condition: 3,
       card: IMG + "sofa-card.webp",
-      images: [{ src: IMG + "sofa-card.webp", kind: "single", alt: "Sofa Lunde, three-seat, three-quarter view" }],
+      images: [
+        { src: IMG + "sofa-main.webp", kind: "wide", alt: "Sofa Lunde, three-seat, three-quarter view" },
+        { src: IMG + "sofa-d1.webp", alt: "Sofa Lunde, arm and wool upholstery detail" },
+        { src: IMG + "sofa-d2.webp", alt: "Sofa Lunde, tapered teak leg" },
+        { video: "assets/video/sofa", poster: IMG + "sofa-poster.webp", kind: "wide", alt: "Sofa Lunde, short video in changing daylight" }
+      ],
       about: ["A long, low three-seater with a slim tapered frame and loose seat cushions, upholstered in natural wool."],
       conditionText: "Normal wear to the upholstery for its age. Frame stable. Full condition photos are added after the team's inspection (demo)."
     },
@@ -60,7 +66,11 @@ window.RF_DATA = (function () {
       dims: "W 220 × D 45 × H 72 cm", dimsFull: "W 220 × D 45 × H 72 cm",
       price: 3900, status: "available", offer: false, added: 6, condition: 4,
       card: IMG + "sideboard-card.webp",
-      images: [{ src: IMG + "sideboard-sell.webp", kind: "single", alt: "Sideboard S-4, three-quarter view" }],
+      images: [
+        { src: IMG + "sideboard-main.webp", kind: "wide", alt: "Sideboard S-4, three-quarter view" },
+        { src: IMG + "sideboard-d1.webp", alt: "Sideboard S-4, rosewood grain and steel leg" },
+        { src: IMG + "sideboard-d2.webp", alt: "Sideboard S-4, sliding doors and handles" }
+      ],
       about: ["Four sliding doors in book-matched rosewood veneer on a slender black steel base."],
       conditionText: "Light wear only. Doors run smoothly. Full condition photos are added after the team's inspection (demo)."
     },
@@ -72,7 +82,11 @@ window.RF_DATA = (function () {
       price: 1150, status: "reserved", offer: false, added: 5, condition: 4,
       reservedUntil: "Held for another buyer for up to 48 hours",
       card: IMG + "lamp-card.webp",
-      images: [{ src: IMG + "lamp-card.webp", kind: "single", alt: "Globe Floor Lamp in a concrete room" }],
+      images: [
+        { src: IMG + "lamp-main.webp", kind: "wide", alt: "Globe Floor Lamp in a concrete room" },
+        { src: IMG + "lamp-d1.webp", alt: "Globe Floor Lamp, opal glass globe and brass fitting" },
+        { src: IMG + "lamp-d2.webp", alt: "Globe Floor Lamp, weighted brass base" }
+      ],
       about: ["A brass stem on a weighted round base, topped with an opal glass globe."],
       conditionText: "Light patina on the brass. Rewired for EU use (demo). Full condition photos are added after the team's inspection."
     },
@@ -83,7 +97,11 @@ window.RF_DATA = (function () {
       dims: "Ø 120 × H 74 cm", dimsFull: "Ø 120 × H 74 cm, seats 4 to 5",
       price: 2600, status: "available", offer: true, added: 4, condition: 3,
       card: IMG + "pedestal-card.webp",
-      images: [{ src: IMG + "pedestal-card.webp", kind: "single", alt: "Pedestal Table Rund, side view" }],
+      images: [
+        { src: IMG + "pedestal-main.webp", kind: "wide", alt: "Pedestal Table Rund, side view" },
+        { src: IMG + "pedestal-d1.webp", alt: "Pedestal Table Rund, oak pedestal and base" },
+        { src: IMG + "pedestal-d2.webp", alt: "Pedestal Table Rund, edge of the oak top" }
+      ],
       about: ["A round dining table on a single conical pedestal, in solid oak."],
       conditionText: "Normal wear on the top for its age. Stable, clean, ready to use (demo)."
     },
@@ -94,7 +112,11 @@ window.RF_DATA = (function () {
       dims: "W 48 × D 52 × H 80 cm", dimsFull: "W 48 × D 52 × H 80 cm, seat 45 cm (each)",
       price: 950, status: "available", offer: true, added: 3, condition: 4,
       card: IMG + "chairs-card.webp",
-      images: [{ src: IMG + "chairs-card.webp", kind: "single", alt: "Chairs P-2, a pair in daylight" }],
+      images: [
+        { src: IMG + "chairs-main.webp", kind: "main", alt: "Chairs P-2, a pair in daylight" },
+        { src: IMG + "chairs-d1.webp", alt: "Chairs P-2, walnut back and steel frame" },
+        { src: IMG + "chairs-d2.webp", alt: "Chairs P-2, black steel legs" }
+      ],
       about: ["A pair of dining chairs with moulded walnut seats and backs on black steel frames. Sold as a pair."],
       conditionText: "Light wear only. Both frames stable (demo)."
     },
@@ -105,7 +127,11 @@ window.RF_DATA = (function () {
       dims: "W 180 × D 40 × H 75 cm", dimsFull: "W 180 × D 40 × H 75 cm",
       price: null, status: "request", offer: false, added: 2, condition: 4,
       card: IMG + "shelving-card.webp",
-      images: [{ src: IMG + "shelving-card.webp", kind: "single", alt: "Shelving System M with glass doors" }],
+      images: [
+        { src: IMG + "shelving-main.webp", kind: "main", alt: "Shelving System M with glass doors" },
+        { src: IMG + "shelving-d1.webp", alt: "Shelving System M, glass doors and lock" },
+        { src: IMG + "shelving-d2.webp", alt: "Shelving System M, adjustable glass shelves" }
+      ],
       about: ["A low modular cabinet with sliding glass doors and adjustable glass shelves."],
       conditionText: "Light wear only (demo)."
     },
@@ -116,7 +142,11 @@ window.RF_DATA = (function () {
       dims: "W 50 × D 50 × H 45 cm", dimsFull: "W 50 × D 50 × H 45 cm",
       price: 780, status: "sold", offer: false, added: 1, condition: 3,
       card: IMG + "sidetable-card.webp",
-      images: [{ src: IMG + "sidetable-card.webp", kind: "single", alt: "Side Table T-1 with travertine top" }],
+      images: [
+        { src: IMG + "sidetable-main.webp", kind: "main", alt: "Side Table T-1 with travertine top" },
+        { src: IMG + "sidetable-d1.webp", alt: "Side Table T-1, travertine top and chrome frame" },
+        { src: IMG + "sidetable-d2.webp", alt: "Side Table T-1, bent chrome tube detail" }
+      ],
       about: ["A square travertine top on a bent chromed steel frame."],
       conditionText: "Normal wear for its age (demo)."
     }
@@ -126,7 +156,7 @@ window.RF_DATA = (function () {
 
   const sellerDemo = [
     { ref: "R&F-APP-0221", title: "Teak Lounge Chair", meta: "submitted 30 Nov", status: "under-review", asking: 1800, img: IMG + "lounge-card.webp", category: "Seating", period: "1960s", grade: 3, photos: 6 },
-    { ref: "R&F-APP-0217", title: "Rosewood Sideboard", meta: "submitted 28 Nov", status: "approved", asking: 2400, proposed: 2600, img: IMG + "sideboard-card.webp", category: "Storage", period: "1960s", grade: 3, photos: 3 },
+    { ref: "R&F-APP-0217", title: "Rosewood Sideboard", meta: "submitted 28 Nov", status: "approved", asking: 2400, proposed: 2600, img: IMG + "rosewood-card.webp", category: "Storage", period: "1960s", grade: 3, photos: 3 },
     { ref: "R&F-0131", title: "Sideboard S-4", meta: "listed", status: "published", listed: 3900, img: IMG + "sideboard-card.webp", productId: "sideboard-s-4" },
     { ref: "R&F-0129", title: "Globe Floor Lamp", meta: "listed", status: "reserved", listed: 1150, img: IMG + "lamp-card.webp", productId: "globe-floor-lamp" },
     { ref: "R&F-0109", title: "Side Table T-1", meta: "sold", status: "payout-pending", listed: 780, img: IMG + "sidetable-card.webp", productId: "side-table-t-1" },
