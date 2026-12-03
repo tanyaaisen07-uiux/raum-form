@@ -26,8 +26,7 @@ window.RF_DATA = (function () {
         { src: IMG + "lounge-5.webp", alt: "Lounge Chair No. 7, side view by the window" },
         { src: IMG + "lounge-6.webp", kind: "wide", alt: "Lounge Chair No. 7 from behind in the warehouse" },
         { src: IMG + "lounge-7.webp", alt: "Lounge Chair No. 7, armrest and front leg detail" },
-        { src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" },
-        { video: "assets/video/lounge", poster: IMG + "lounge-poster.webp", kind: "wide", alt: "Lounge Chair No. 7, short video in changing daylight" }
+        { src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" }
       ],
       about: [
         "Erik Halvorsen drew the No. 7 for a small Aarhus workshop in 1962: a low, deep seat on a slim teak frame, with loose cognac leather cushions.",
@@ -53,8 +52,7 @@ window.RF_DATA = (function () {
       images: [
         { src: IMG + "sofa-main.webp", kind: "wide", alt: "Sofa Lunde, three-seat, three-quarter view" },
         { src: IMG + "sofa-d1.webp", alt: "Sofa Lunde, arm and wool upholstery detail" },
-        { src: IMG + "sofa-d2.webp", alt: "Sofa Lunde, tapered teak leg" },
-        { video: "assets/video/sofa", poster: IMG + "sofa-poster.webp", kind: "wide", alt: "Sofa Lunde, short video in changing daylight" }
+        { src: IMG + "sofa-d2.webp", alt: "Sofa Lunde, tapered teak leg" }
       ],
       about: ["A long, low three-seater with a slim tapered frame and loose seat cushions, upholstered in natural wool."],
       conditionText: "Normal wear to the upholstery for its age. Frame stable. Full condition photos are added after the team's inspection (demo)."
