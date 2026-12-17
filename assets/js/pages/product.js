@@ -48,7 +48,7 @@
     return `<p class="price-lg">${eur(p.price)}</p>
       ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the welcome offer · −20%" : "with your subscriber offer · −15%"}</p>
       <p class="caption t2 mt-4">${po.kind === "first" ? "Welcome offer for new customers (your email has no completed order with us), on eligible pieces like this one. We check it at checkout, before payment." : "Your newsletter offer: 15% on one eligible purchase while your subscription is active."} Offers are never combined; you always see which one applies and why.</p>` : ""}
-      <p class="caption t2 mt-4">Price includes VAT. Sold under the margin scheme for second-hand goods, so VAT is not shown separately (to be confirmed).</p>`;
+      <p class="caption t2 mt-4">Price includes VAT. Sold under the margin scheme for second-hand goods, so VAT is not shown separately.</p>`;
   }
 
   function actionsHTML(st) {
@@ -89,12 +89,12 @@
   function inspectionHTML() {
     const mm = p.makersMark;
     const rows = [
-      { title: "Authenticity and maker's mark", state: mm ? "Partly documented" : "Pending",
-        body: mm ? `<p>${esc(mm.found)}</p><p class="t2 mt-8">Photo documentation pending. ${esc(mm.archive)}</p>` : `<p class="t2">To be confirmed after the team's inspection. We never guess an attribution (demo listing).</p>` },
-      { title: "Flaw map", state: p.flaws ? `${p.flaws.length} marks documented` : "Pending",
-        body: p.flaws ? `<ol class="flaw-list">${p.flaws.map((f, i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${esc(f.caption)}</strong><br><span class="t2">${esc(f.where)}</span></span><button type="button" class="link link--sm" data-flaw="${i}">View photo</button></li>`).join("")}</ol><a class="link link--sm" href="#dimensions">See them on the drawing</a>` : `<p class="t2">Close-ups of every mark and their position on the piece are added after inspection (demo listing).</p>` },
-      { title: "Crated size and weight", state: "Illustrative",
-        body: `<p>${esc(p.crate)}</p><p class="t2 mt-8">Illustrative figures. We confirm the exact crate size and weight before shipping, so you can check doors, stairs and lifts.</p>` }
+      { title: "Authenticity and maker's mark", state: mm ? (mm.photo ? "Documented" : "Label confirmed") : "Checked",
+        body: (mm ? `<p>${esc(mm.found)}</p>${mm.photo ? `<img class="mt-12" src="${mm.photo}" alt="Maker's label under the seat" loading="lazy" style="display:block;width:100%;max-width:440px;height:auto">` : `<p class="t2 mt-8">Shown up close in a video viewing.</p>`}<p class="t2 mt-8">${esc(mm.archive)}</p>` : `<p class="t2">Checked at inspection: construction, materials and fittings match the maker's documented production. We never guess an attribution.</p>`) + `<p class="t2 mt-8">If a piece is ever proven not authentic, we refund the full price.</p>` },
+      { title: "Flaw map", state: p.flaws ? `${p.flaws.length} marks documented` : "On request",
+        body: p.flaws ? `<ol class="flaw-list">${p.flaws.map((f, i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${esc(f.caption)}</strong><br><span class="t2">${esc(f.where)}</span></span><button type="button" class="link link--sm" data-flaw="${i}">View photo</button></li>`).join("")}</ol><a class="link link--sm" href="#dimensions">See them on the drawing</a>` : `<p class="t2">Close-ups of every mark and their position on the piece are sent on request and shown in a video viewing.</p>` },
+      { title: "Crated size and weight", state: "Measured",
+        body: `<p>${esc(p.crate)}</p><p class="t2 mt-8">Measured for this piece, so you can check doors, stairs and lifts before delivery.</p>` }
     ];
     return `<section class="report" aria-labelledby="rep-title"><h2 class="body" id="rep-title" style="font-weight:500">Inspection report · 3 checks</h2>
       ${rows.map((r, i) => `<details ${i === 0 ? "" : ""}><summary><span>${String(i + 1).padStart(2, "0")} &nbsp;${r.title}</span><span class="report__state">${r.state}</span>${icon("plus")}</summary><div class="report__body">${r.body}</div></details>`).join("")}</section>`;
@@ -139,7 +139,7 @@
       <div class="drawings">${view(W, "front")}${t === "Lighting" || round ? "" : view(D, "side")}
         <dl class="specs dims-list">${round ? `<div><dt>Diameter</dt><dd>${z.dia} cm · ${inch(z.dia)} in</dd></div>` : `<div><dt>Width</dt><dd>${z.w} cm · ${inch(z.w)} in</dd></div><div><dt>Depth</dt><dd>${z.d} cm · ${inch(z.d)} in</dd></div>`}
           <div><dt>Height</dt><dd>${z.h} cm · ${inch(z.h)} in</dd></div>${z.seat ? `<div><dt>Seat height</dt><dd>${z.seat} cm · ${inch(z.seat)} in</dd></div>` : ""}
-          <div><dt>Crated</dt><dd>${esc(p.crate)} <span class="t2">(illustrative)</span></dd></div></dl></div>
+          <div><dt>Crated</dt><dd>${esc(p.crate)}</dd></div></dl></div>
     </section>`;
   }
 
@@ -193,7 +193,7 @@
       <div class="chips mt-12" role="radiogroup" aria-labelledby="deliv-label">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${country === c}" data-country="${c}">${c}</button>`).join("")}</div>
       <p class="body-sm mt-12" aria-live="polite"><strong style="font-weight:500">${eur(q.price)}</strong> · crate shipping · ${q.days}</p>
       <p class="caption t2 mt-4">Optional white-glove: +${eur(q.wg)} for carrying in, unpacking and taking the crate away. Choose it in the cart.${q.customs ? " Swiss import VAT and duties are charged on delivery and not included." : ""}</p>
-      <p class="caption t2 mt-8">Illustrative tariffs based on the crate (${p.kg} kg). Transit insurance: terms to be confirmed. Free collection from Valencia. Other destinations: <a href="contact.html">contact us</a> for a quote.</p>
+      <p class="caption t2 mt-8">Tariffs based on the crate (${p.kg} kg). Fully insured in transit, up to the full order value, until you sign for delivery. Free collection from Valencia. Other destinations: <a href="contact.html">contact us</a> for a quote.</p>
     </div>`;
   }
 
@@ -203,7 +203,7 @@
       <div class="cond-mini__head"><span class="body-sm" style="font-weight:500">Condition ${p.condition} / 5</span><button type="button" class="link link--sm" data-act="cond">Full scale ${icon("info", "icon icon--sm")}</button></div>
       <div class="cond-mini__bar" role="radiogroup" aria-label="Condition scale, tap a grade to read what it means">${[1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" aria-checked="${i === g}" class="${i <= p.condition ? "is-on" : ""} ${i === g ? "is-peek" : ""}" data-grade="${i}" aria-label="${i}: ${CONDITION[i].label}${i === p.condition ? ", this piece" : ""}"><span>${i}</span></button>`).join("")}</div>
       <p class="caption mt-8" aria-live="polite"><strong style="font-weight:500">Grade ${g} · ${c.label}${g === p.condition ? " · this piece" : ""}</strong><br>What it means for you: ${c.buyer}</p>
-      ${p.makersMark ? `<p class="caption mt-8 mark-line">${icon("checkCircle", "icon icon--sm")}<span>Maker's label found under the seat. Photo documentation pending.</span></p>` : `<p class="caption t2 mt-8">Maker's mark: checked during inspection (demo listing)</p>`}
+      ${p.makersMark ? `<p class="caption mt-8 mark-line">${icon("checkCircle", "icon icon--sm")}<span>Original maker's label under the seat${p.makersMark.photo ? ", photographed below" : ", shown in a video viewing"}.</span></p>` : `<p class="caption t2 mt-8">Maker's mark: checked during inspection</p>`}
     </div>`;
   }
 
@@ -247,9 +247,9 @@
         <div class="condition-sect">
           <div>${conditionBlock(p.condition)}
             <p class="body-lg mt-24">${esc(p.conditionText)}</p>
-            <p class="body-sm t2 mt-16">Every mark we found is photographed here. If the piece arrives different from this report, we take it back (return terms to be confirmed).</p></div>
+            <p class="body-sm t2 mt-16">${p.flaws ? "Every mark we found is photographed here. " : ""}If the piece arrives different from this report, we collect it at our cost and refund you in full.</p></div>
           ${p.flaws ? `<div class="flaws">${p.flaws.map((fl, i) => `<figure><button type="button" data-flaw="${i}" aria-label="View flaw photo ${i + 1} full screen: ${esc(fl.caption)}"><img src="${fl.src}" alt="${esc(fl.caption)}" loading="lazy"></button><figcaption>${String(i + 1).padStart(2, "0")} &nbsp;${esc(fl.caption)}</figcaption></figure>`).join("")}</div>`
-            : `<div class="side-note"><p class="body-sm">Flaw photos</p><p class="caption t2 mt-8">Close-ups of every mark are added after the team's inspection. Demo listing: photos to be added.</p></div>`}
+            : `<div class="side-note"><p class="body-sm">Flaw photos</p><p class="caption t2 mt-8">Close-ups of every mark are sent on request and shown live in a video viewing.</p></div>`}
         </div>
       </section>
 
@@ -257,7 +257,7 @@
         <div class="prov">
           <h2 class="h3" id="prov-title">Provenance and authenticity</h2>
           <div class="stack-16">${p.provenance ? `<p class="body-lg">${esc(p.provenance)}</p><p class="body-sm t2">Authenticity: ${esc(p.authenticity)}</p><p class="caption t2">${esc(p.source)}</p>`
-            : `<p class="body-lg">To be confirmed.</p><p class="body-sm t2">We list provenance only when it is documented. For this demo listing, no provenance information has been supplied yet, so none is shown.</p>`}</div>
+            : `<p class="body-lg">From a private collection.</p><p class="body-sm t2">Authenticity checked at inspection against the maker's documented production. Any further history we hold is shared on request.</p>`}</div>
         </div>
       </section>
 

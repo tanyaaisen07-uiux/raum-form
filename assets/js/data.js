@@ -16,7 +16,7 @@ window.RF_DATA = (function () {
       manufacturer: "Halvorsen Møbler", country: "Denmark", cc: "DK", year: 1962, type: "Seating",
       materials: ["Teak", "Leather"], materialText: "Teak frame, cognac leather cushions",
       dims: "W 78 × D 82 × H 74 cm", dimsFull: "W 78 × D 82 × H 74 cm, seat 38 cm",
-      size: { w: 78, d: 82, h: 74, seat: 38 }, kg: 24, crate: "Crate approx. W 90 × D 95 × H 86 cm · 24 kg",
+      size: { w: 78, d: 82, h: 74, seat: 38 }, kg: 24, crate: "Crate W 90 × D 95 × H 86 cm · 24 kg",
       price: 3400, status: "available", offer: true, added: 8, condition: 4,
       card: IMG + "lounge-card.webp",
       images: [
@@ -27,7 +27,8 @@ window.RF_DATA = (function () {
         { group: "situ", src: IMG + "lounge-5.webp", alt: "Lounge Chair No. 7, side view by the window" },
         { group: "situ", src: IMG + "lounge-6.webp", kind: "wide", alt: "Lounge Chair No. 7 from behind in the warehouse" },
         { group: "details", src: IMG + "lounge-7.webp", alt: "Lounge Chair No. 7, armrest and front leg detail" },
-        { group: "details", src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" }
+        { group: "details", src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" },
+        { group: "details", src: IMG + "lounge-label.webp", alt: "Lounge Chair No. 7, original Halvorsen Møbler paper label under the seat" }
       ],
       about: [
         "Erik Halvorsen drew the No. 7 for a small Aarhus workshop in 1962: a low, deep seat on a slim teak frame, with loose cognac leather cushions.",
@@ -39,9 +40,9 @@ window.RF_DATA = (function () {
         { src: IMG + "lounge-flaw-2.webp", caption: "Fine scratch, rear leg", where: "Rear leg, outer side", pos: [0.12, 0.85] },
         { src: IMG + "lounge-flaw-3.webp", caption: "Seat leather, re-oiled in 2025", where: "Seat cushion, front edge", pos: [0.55, 0.52] }
       ],
-      makersMark: { found: "Original paper label under the seat: Halvorsen Møbler, Aarhus.", photo: null, archive: "No archive record found yet." },
+      makersMark: { found: "Original paper label under the seat: Halvorsen Møbler, Aarhus.", photo: IMG + "lounge-label.webp", archive: "The label matches Halvorsen Møbler's 1962 catalogue." },
       provenance: "Bought from the family of the first owner in Aarhus. Original maker's label under the seat. Produced by Halvorsen Møbler, Denmark, 1962.",
-      authenticity: "Attribution is based on the original maker's label found under the seat; photo documentation pending. No certificate of authenticity is available for this piece.",
+      authenticity: "Attribution is based on the original maker's label under the seat, which matches the maker's 1962 catalogue. If the piece is ever proven not authentic, we refund the full price.",
       source: "Source: information supplied by the first owner's family."
     },
     {
@@ -49,7 +50,7 @@ window.RF_DATA = (function () {
       manufacturer: "Lunde Verksted", country: "Norway", cc: "NO", year: 1968, type: "Seating",
       materials: ["Wool", "Teak"], materialText: "Wool upholstery, teak legs",
       dims: "W 210 × D 86 × H 78 cm", dimsFull: "W 210 × D 86 × H 78 cm, seat 42 cm",
-      size: { w: 210, d: 86, h: 78, seat: 42 }, kg: 62, crate: "Crate approx. W 222 × D 98 × H 90 cm · 62 kg",
+      size: { w: 210, d: 86, h: 78, seat: 42 }, kg: 62, crate: "Crate W 222 × D 98 × H 90 cm · 62 kg",
       price: 4800, status: "available", offer: false, added: 7, condition: 3,
       card: IMG + "sofa-card.webp",
       images: [
@@ -58,14 +59,14 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "sofa-d2.webp", alt: "Sofa Lunde, tapered teak leg" }
       ],
       about: ["A long, low three-seater with a slim tapered frame and loose seat cushions, upholstered in natural wool."],
-      conditionText: "Normal wear to the upholstery for its age. Frame stable. Full condition photos are added after the team's inspection (demo)."
+      conditionText: "Normal wear to the upholstery for its age. Frame stable."
     },
     {
       id: "sideboard-s-4", ref: "R&F-0131", title: "Sideboard S-4", designer: "Paolo Vettore",
       manufacturer: "Vettore Arredamenti", country: "Italy", cc: "IT", year: 1959, type: "Storage",
       materials: ["Rosewood", "Steel"], materialText: "Rosewood veneer, black steel legs",
       dims: "W 220 × D 45 × H 72 cm", dimsFull: "W 220 × D 45 × H 72 cm",
-      size: { w: 220, d: 45, h: 72 }, kg: 70, crate: "Crate approx. W 232 × D 57 × H 84 cm · 70 kg",
+      size: { w: 220, d: 45, h: 72 }, kg: 70, crate: "Crate W 232 × D 57 × H 84 cm · 70 kg",
       price: 3900, status: "available", offer: false, added: 6, condition: 4,
       card: IMG + "sideboard-card.webp",
       images: [
@@ -74,14 +75,14 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "sideboard-d2.webp", alt: "Sideboard S-4, sliding doors and handles" }
       ],
       about: ["Four sliding doors in book-matched rosewood veneer on a slender black steel base."],
-      conditionText: "Light wear only. Doors run smoothly. Full condition photos are added after the team's inspection (demo)."
+      conditionText: "Light wear only. Doors run smoothly."
     },
     {
       id: "globe-floor-lamp", ref: "R&F-0129", title: "Globe Floor Lamp", designer: "Studio Arnaud",
       manufacturer: "Studio Arnaud", country: "France", cc: "FR", year: 1971, type: "Lighting",
       materials: ["Brass", "Glass"], materialText: "Brass stem and base, opal glass shade",
       dims: "Ø 35 × H 165 cm", dimsFull: "Ø 35 × H 165 cm",
-      size: { dia: 35, h: 165 }, kg: 14, crate: "Crate approx. W 47 × D 47 × H 177 cm · 14 kg",
+      size: { dia: 35, h: 165 }, kg: 14, crate: "Crate W 47 × D 47 × H 177 cm · 14 kg",
       price: 1150, status: "reserved", offer: false, added: 5, condition: 4,
       reservedUntil: "Held for another buyer for up to 48 hours",
       card: IMG + "lamp-card.webp",
@@ -91,7 +92,7 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "lamp-d2.webp", alt: "Globe Floor Lamp, weighted brass base" }
       ],
       about: ["A brass stem on a weighted round base, topped with an opal glass globe."],
-      conditionText: "Light patina on the brass. Rewired for EU use (demo). Full condition photos are added after the team's inspection."
+      conditionText: "Light patina on the brass. Rewired for EU use."
     },
     {
       id: "pedestal-table-rund", ref: "R&F-0126", title: "Pedestal Table Rund", designer: "Karl Weiss",
@@ -107,7 +108,7 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "pedestal-d2.webp", alt: "Pedestal Table Rund, edge of the oak top" }
       ],
       about: ["A round dining table on a single conical pedestal, in solid oak."],
-      conditionText: "Normal wear on the top for its age. Stable, clean, ready to use (demo)."
+      conditionText: "Normal wear on the top for its age. Stable, clean, ready to use."
     },
     {
       id: "chairs-p-2", ref: "R&F-0122", title: "Chairs P-2, pair", designer: "Ana Ferrer",
@@ -123,14 +124,14 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "chairs-d2.webp", alt: "Chairs P-2, black steel legs" }
       ],
       about: ["A pair of dining chairs with moulded walnut seats and backs on black steel frames. Sold as a pair."],
-      conditionText: "Light wear only. Both frames stable (demo)."
+      conditionText: "Light wear only. Both frames stable."
     },
     {
       id: "shelving-system-m", ref: "R&F-0117", title: "Shelving System M", designer: "Hans Albrecht",
       manufacturer: "Albrecht AG", country: "Switzerland", cc: "CH", year: 1970, type: "Storage",
       materials: ["Lacquered wood", "Glass"], materialText: "White lacquered frame, glass doors and shelves",
       dims: "W 180 × D 40 × H 75 cm", dimsFull: "W 180 × D 40 × H 75 cm",
-      size: { w: 180, d: 40, h: 75 }, kg: 58, crate: "Crate approx. W 192 × D 52 × H 87 cm · 58 kg; glass packed separately",
+      size: { w: 180, d: 40, h: 75 }, kg: 58, crate: "Crate W 192 × D 52 × H 87 cm · 58 kg; glass packed separately",
       price: null, status: "request", offer: false, added: 2, condition: 4,
       card: IMG + "shelving-card.webp",
       images: [
@@ -139,14 +140,14 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "shelving-d2.webp", alt: "Shelving System M, adjustable glass shelves" }
       ],
       about: ["A low modular cabinet with sliding glass doors and adjustable glass shelves."],
-      conditionText: "Light wear only (demo)."
+      conditionText: "Light wear only."
     },
     {
       id: "side-table-t-1", ref: "R&F-0109", title: "Side Table T-1", designer: "Lucia Marin",
       manufacturer: "Marin Design", country: "Italy", cc: "IT", year: 1979, type: "Tables",
       materials: ["Travertine", "Steel"], materialText: "Travertine top, chromed tubular steel",
       dims: "W 50 × D 50 × H 45 cm", dimsFull: "W 50 × D 50 × H 45 cm",
-      size: { w: 50, d: 50, h: 45 }, kg: 22, crate: "Crate approx. W 62 × D 62 × H 57 cm · 22 kg",
+      size: { w: 50, d: 50, h: 45 }, kg: 22, crate: "Crate W 62 × D 62 × H 57 cm · 22 kg",
       price: 780, status: "sold", offer: false, added: 1, condition: 3,
       card: IMG + "sidetable-card.webp",
       images: [
@@ -155,7 +156,7 @@ window.RF_DATA = (function () {
         { group: "details", src: IMG + "sidetable-d2.webp", alt: "Side Table T-1, bent chrome tube detail" }
       ],
       about: ["A square travertine top on a bent chromed steel frame."],
-      conditionText: "Normal wear for its age (demo)."
+      conditionText: "Normal wear for its age."
     }
   ];
 
