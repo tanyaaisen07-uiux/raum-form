@@ -148,7 +148,7 @@
       <h2 class="h3 mt-40" id="dm-title">Delivery method</h2>
       <div class="mt-24" role="radiogroup" aria-labelledby="dm-title">
         <div class="radio-card" role="radio" tabindex="${d.method === "ship" ? 0 : -1}" aria-checked="${d.method === "ship"}" data-method="ship"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Crate shipping</span><span class="radio-card__price">${m.q ? eur(m.q.price) : "Quote by email"}</span></div>
-          <p class="radio-card__body">${m.q ? `Crated, with transit insurance (terms to be confirmed). ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time. Illustrative tariff.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
+          <p class="radio-card__body">${m.q ? `Crated and fully insured in transit. ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
         ${d.method === "ship" && m.q ? `<div class="radio-card__extra" style="margin:12px 0 0 0;padding:0 20px"><label class="check"><input type="checkbox" id="d-white" ${d.white ? "checked" : ""}><span><strong style="font-weight:500">Add white-glove · +${eur(m.q.wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away.</span></span></label>${m.q.customs ? `<p class="caption mt-8">Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}</div>` : ""}
         <div class="radio-card mt-16" role="radio" tabindex="${d.method === "collect" ? 0 : -1}" aria-checked="${d.method === "collect"}" data-method="collect"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Collect from the warehouse</span><span class="radio-card__price">Free</span></div>
           <p class="radio-card__body">By appointment in Valencia (concept address). We wrap the piece for your car.</p></div>
@@ -171,7 +171,7 @@
       <div class="mt-24" role="radiogroup" aria-labelledby="pm-title">
         ${opt("card", "Credit / debit card", "Visa, Mastercard.", cardFields)}
         <div class="mt-16"></div>${opt("apple", "Apple Pay", "Pay with Apple Pay on a supported device.")}
-        <div class="mt-16"></div>${opt("bank", "SEPA bank transfer", "Recommended for amounts above €3,000, where card limits often block the payment. We email the bank details after you place the order; the piece stays held for you. Payment window: to be confirmed.")}
+        <div class="mt-16"></div>${opt("bank", "SEPA bank transfer", "Recommended for amounts above €3,000, where card limits often block the payment. We email the bank details after you place the order; the piece stays held for you. You have 5 business days to pay.")}
       </div>
       <p class="caption t2 mt-24">Concept prototype. No real payment is processed.</p>
       <div class="btn-row mt-32"><button class="btn btn--primary" type="submit">Review order</button><button type="button" class="link" data-go="delivery">Back to delivery</button></div></form>`;
@@ -210,14 +210,14 @@
         ${d.method === "collect" ? "" : `<p>${m.q ? `Crate shipping · ${eur(m.q.price)} · ${m.q.days}${d.white ? ` · white-glove +${eur(m.q.wg)}` : ""}` : "Quote by email"}</p>`}</div>
       <div class="review-sect"><div class="review-sect__head"><p class="body" style="font-weight:500">Payment</p><button class="link" data-go="payment" aria-label="Edit payment">Edit</button></div><p>${payText()}</p></div>
       <section class="trust-block" aria-labelledby="tb-title">
-        <div class="trust-block__head"><h2 id="tb-title" class="body-sm" style="font-weight:500">Before you pay</h2><span class="badge badge--muted">Draft terms · to be confirmed</span></div>
+        <div class="trust-block__head"><h2 id="tb-title" class="body-sm" style="font-weight:500">Before you pay</h2><span class="badge badge--muted">Included with every order</span></div>
         <ul>
-          <li>${icon("checkCircle")}<span><strong>If it doesn't suit you</strong><br><span class="t2">14 days to change your mind after delivery: the EU right of withdrawal for consumers buying from a business. If the piece differs from the condition report, we collect it at no cost. Seller status and exact return rules: to be confirmed.</span></span></li>
-          <li>${icon("checkCircle")}<span><strong>If it is damaged in transit</strong><br><span class="t2">Planned: transit insurance up to the order value until delivery is confirmed. Note any damage on the delivery note and send photos within 48 hours; we handle the claim. Insurer, coverage and claim steps: to be confirmed.</span></span></li>
+          <li>${icon("checkCircle")}<span><strong>If it doesn't suit you</strong><br><span class="t2">14 days to change your mind after delivery, including in Switzerland: Raum &amp; Form is the seller on every order. If the piece differs from the condition report or is not authentic, we collect it at our cost and refund you in full.</span></span></li>
+          <li>${icon("checkCircle")}<span><strong>If it is damaged in transit</strong><br><span class="t2">Fully insured in transit, up to the full order value, until you sign for delivery. Note any damage on the delivery note and send photos within 48 hours; we repair, replace or refund in full within 14 days. You deal with us, never with the carrier.</span></span></li>
           <li>${icon("checkCircle")}<span><strong>Safest way to pay a large amount</strong><br><span class="t2">For orders above €3,000 many cards hit their daily limit, so a SEPA bank transfer can be easier. Cards and Apple Pay still work. ${co.payment.method === "bank" ? "You chose bank transfer." : `<button type="button" class="link link--sm" data-go="payment" style="min-height:0">Pay by bank transfer instead</button>`}</span></span></li>
         </ul>
       </section>
-      <p class="caption t2">By placing the order you agree to the terms of sale (concept project; draft terms).</p>
+      <p class="caption t2">By placing the order you agree to the terms of sale (concept project, no real order is placed).</p>
       <div class="btn-row mt-24"><button class="btn btn--primary ${processing ? "is-loading" : ""}" data-place ${processing || review.phase === "network" ? "disabled" : ""}>${m.delKnown ? `Place order · ${eur(m.total)}` : "Place order"}</button><button class="link" data-go="payment">Back to payment</button></div>`;
   }
 
@@ -227,7 +227,7 @@
         <h1 class="h2 mt-8">Thank you, ${esc(o.first)}. Your order is placed.</h1>
         <p class="body-sm mt-12" style="font-weight:500">Order reference ${esc(o.ref)}</p>
         <p class="t2 mt-8">A confirmation is on its way to ${esc(o.email)} (concept prototype, no email is sent).</p></div>
-      <h2 class="h3 mt-32">Payment</h2><p class="t2 mt-8">${o.method === "bank" ? "Bank transfer · we email the bank details. Your piece stays held until the payment window ends (to be confirmed)." : `${o.method === "apple" ? "Apple Pay" : "Card ending " + esc(o.last4)} · payment confirmed (concept prototype, no real payment).`}</p>
+      <h2 class="h3 mt-32">Payment</h2><p class="t2 mt-8">${o.method === "bank" ? "Bank transfer · we email the bank details. Your piece stays held until the 5-day payment window ends." : `${o.method === "apple" ? "Apple Pay" : "Card ending " + esc(o.last4)} · payment confirmed (concept prototype, no real payment).`}</p>
       <h2 class="h3 mt-24">Delivery</h2><p class="t2 mt-8">${o.delivery}</p>
       <h2 class="h3 mt-24">What happens next</h2>
       <ol class="next-steps mt-8"><li><span>01</span><span>Confirmation email with your order reference.</span></li><li><span>02</span><span>We crate the piece and check it against the condition report.</span></li><li><span>03</span><span>${o.collect ? "We call you to book a collection time." : "The courier calls to agree the delivery day."}</span></li></ol>
