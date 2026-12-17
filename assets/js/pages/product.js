@@ -89,8 +89,8 @@
   function inspectionHTML() {
     const mm = p.makersMark;
     const rows = [
-      { title: "Authenticity and maker's mark", state: mm ? "Label confirmed" : "Checked",
-        body: (mm ? `<p>${esc(mm.found)}</p>${mm.photo ? `<img class="mt-12" src="${mm.photo}" alt="Maker's label under the seat" loading="lazy">` : `<p class="t2 mt-8">Shown up close in a video viewing.</p>`}<p class="t2 mt-8">${esc(mm.archive)}</p>` : `<p class="t2">Checked at inspection: construction, materials and fittings match the maker's documented production. We never guess an attribution.</p>`) + `<p class="t2 mt-8">If a piece is ever proven not authentic, we refund the full price.</p>` },
+      { title: "Authenticity and maker's mark", state: mm ? (mm.photo ? "Documented" : "Label confirmed") : "Checked",
+        body: (mm ? `<p>${esc(mm.found)}</p>${mm.photo ? `<img class="mt-12" src="${mm.photo}" alt="Maker's label under the seat" loading="lazy" style="display:block;width:100%;max-width:440px;height:auto">` : `<p class="t2 mt-8">Shown up close in a video viewing.</p>`}<p class="t2 mt-8">${esc(mm.archive)}</p>` : `<p class="t2">Checked at inspection: construction, materials and fittings match the maker's documented production. We never guess an attribution.</p>`) + `<p class="t2 mt-8">If a piece is ever proven not authentic, we refund the full price.</p>` },
       { title: "Flaw map", state: p.flaws ? `${p.flaws.length} marks documented` : "On request",
         body: p.flaws ? `<ol class="flaw-list">${p.flaws.map((f, i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span><strong>${esc(f.caption)}</strong><br><span class="t2">${esc(f.where)}</span></span><button type="button" class="link link--sm" data-flaw="${i}">View photo</button></li>`).join("")}</ol><a class="link link--sm" href="#dimensions">See them on the drawing</a>` : `<p class="t2">Close-ups of every mark and their position on the piece are sent on request and shown in a video viewing.</p>` },
       { title: "Crated size and weight", state: "Measured",

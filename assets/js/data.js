@@ -27,7 +27,8 @@ window.RF_DATA = (function () {
         { group: "situ", src: IMG + "lounge-5.webp", alt: "Lounge Chair No. 7, side view by the window" },
         { group: "situ", src: IMG + "lounge-6.webp", kind: "wide", alt: "Lounge Chair No. 7 from behind in the warehouse" },
         { group: "details", src: IMG + "lounge-7.webp", alt: "Lounge Chair No. 7, armrest and front leg detail" },
-        { group: "details", src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" }
+        { group: "details", src: IMG + "lounge-8.webp", alt: "Lounge Chair No. 7, rear legs and frame joints" },
+        { group: "details", src: IMG + "lounge-label.webp", alt: "Lounge Chair No. 7, original Halvorsen Møbler paper label under the seat" }
       ],
       about: [
         "Erik Halvorsen drew the No. 7 for a small Aarhus workshop in 1962: a low, deep seat on a slim teak frame, with loose cognac leather cushions.",
@@ -39,7 +40,7 @@ window.RF_DATA = (function () {
         { src: IMG + "lounge-flaw-2.webp", caption: "Fine scratch, rear leg", where: "Rear leg, outer side", pos: [0.12, 0.85] },
         { src: IMG + "lounge-flaw-3.webp", caption: "Seat leather, re-oiled in 2025", where: "Seat cushion, front edge", pos: [0.55, 0.52] }
       ],
-      makersMark: { found: "Original paper label under the seat: Halvorsen Møbler, Aarhus.", photo: null, archive: "The label matches Halvorsen Møbler's 1962 catalogue." },
+      makersMark: { found: "Original paper label under the seat: Halvorsen Møbler, Aarhus.", photo: IMG + "lounge-label.webp", archive: "The label matches Halvorsen Møbler's 1962 catalogue." },
       provenance: "Bought from the family of the first owner in Aarhus. Original maker's label under the seat. Produced by Halvorsen Møbler, Denmark, 1962.",
       authenticity: "Attribution is based on the original maker's label under the seat, which matches the maker's 1962 catalogue. If the piece is ever proven not authentic, we refund the full price.",
       source: "Source: information supplied by the first owner's family."
