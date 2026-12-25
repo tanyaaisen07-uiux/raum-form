@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, OFFER_RATE, SUB_RATE, card, alertBox, toast, validate, setError, isEmail, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, EU_RULE, OTHER_RULE, OFFER_RATE, SUB_RATE, card, alertBox, toast, validate, setError, isEmail, CONDITION } = window.RF;
   const main = $("#co-main"), side = $("#co-side"), bar = $("#co-bar");
   const KEY = "rf_checkout_v1";
   const STEPS = ["contact", "delivery", "payment", "review"];
@@ -141,14 +141,14 @@
         ${fieldHTML("d-city", "City", d.city, { ac: "address-level2" })}
         <div class="span-2 field"><label for="d-country">Country *</label>
           <select id="d-country" class="select" autocomplete="country-name" aria-describedby="d-country-help">${["Spain", "France", "Germany", "Switzerland", "Other country"].map(c => `<option ${d.country === c ? "selected" : ""}>${c}</option>`).join("")}</select>
-          <p class="helper" id="d-country-help">Spain, France, Germany, Switzerland. Other destinations: <a href="contact.html">contact us</a> for a delivery quote.</p></div>
+          <p class="helper" id="d-country-help">${m.q && m.q.customs ? "Outside the EU: import VAT is paid on delivery." : m.q ? EU_RULE : `We deliver across Europe. <a href="contact.html">Contact us for a quote</a>. ${OTHER_RULE}`}</p></div>
         <div class="span-2">${fieldHTML("d-phone", "Phone for the courier", d.phone, { type: "tel", ac: "tel", im: "tel" })}</div>
         <div class="span-2">${fieldHTML("d-notes", "Delivery instructions", d.notes, { req: false, help: "Floor, lift and door width help us plan the delivery." })}</div>
       </div>
       <h2 class="h3 mt-40" id="dm-title">Delivery method</h2>
       <div class="mt-24" role="radiogroup" aria-labelledby="dm-title">
         <div class="radio-card" role="radio" tabindex="${d.method === "ship" ? 0 : -1}" aria-checked="${d.method === "ship"}" data-method="ship"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Crate shipping</span><span class="radio-card__price">${m.q ? eur(m.q.price) : "Quote by email"}</span></div>
-          <p class="radio-card__body">${m.q ? `Crated and fully insured in transit. ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
+          <p class="radio-card__body">${m.q ? `Crated and fully insured in transit. ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time.` : "We deliver across Europe. For this country we send a quote by email before you pay."}</p></div>
         ${d.method === "ship" && m.q ? `<div class="radio-card__extra" style="margin:12px 0 0 0;padding:0 20px"><label class="check"><input type="checkbox" id="d-white" ${d.white ? "checked" : ""}><span><strong style="font-weight:500">Add white-glove · +${eur(m.q.wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away.</span></span></label>${m.q.customs ? `<p class="caption mt-8">Swiss import VAT (8.1%) is charged on delivery and is not included. No customs duty on furniture and lighting.</p>` : ""}</div>` : ""}
         <div class="radio-card mt-16" role="radio" tabindex="${d.method === "collect" ? 0 : -1}" aria-checked="${d.method === "collect"}" data-method="collect"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Collect from the warehouse</span><span class="radio-card__price">Free</span></div>
           <p class="radio-card__body">By appointment in Valencia (concept address). We wrap the piece for your car.</p></div>
@@ -304,7 +304,7 @@
           [$("#d-street"), v => v ? null : "Enter the street and number.", "Street and number"],
           [$("#d-pc"), v => !v ? "Enter the postcode." : COUNTRIES[ctry] && !COUNTRIES[ctry].pc.test(v.replace(/\s/g, "")) ? `Enter a ${COUNTRIES[ctry].pc.source.includes("4") ? 4 : 5}-digit postcode for ${ctry}, like ${COUNTRIES[ctry].ex}.` : null, "Postcode"],
           [$("#d-city"), v => v ? null : "Enter the city.", "City"],
-          [$("#d-country"), v => COUNTRIES[v] ? null : "We deliver to Spain, France, Germany and Switzerland. Contact us for a quote, or choose collection.", "Country"],
+          [$("#d-country"), v => COUNTRIES[v] ? null : "Online checkout covers Spain, France, Germany and Switzerland. For other countries, contact us for a quote, or choose collection.", "Country"],
           [$("#d-phone"), v => !v ? "Enter a phone number for the courier." : v.replace(/[^\d]/g, "").length < 8 ? "Enter a full phone number, like +34 600 000 000." : null, "Phone"]
         ].filter(([inp]) => co.delivery.method === "ship" || inp.id === "d-phone"), errsum);
         if (!ok) return;
