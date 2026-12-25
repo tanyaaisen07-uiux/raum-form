@@ -611,10 +611,10 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 1023px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
 
 /* ---------- Prototype panel ---------- */
-.proto-btn { position: fixed; right: 16px; bottom: 16px; z-index: 60; height: 44px; padding: 0 16px; background: #fff; border: 1px solid var(--border-strong); font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.proto-btn { position: fixed; left: 16px; bottom: 16px; z-index: 60; height: 44px; padding: 0 16px; background: #fff; border: 1px solid var(--border-strong); font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
 .proto-btn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 body.has-summary-bar .proto-btn { bottom: 88px; }
-.proto { position: fixed; right: 16px; bottom: 72px; z-index: 61; width: min(380px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; background: #fff; border: 1px solid var(--border-strong); padding: 20px; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+.proto { position: fixed; left: 16px; bottom: 72px; z-index: 61; width: min(380px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; background: #fff; border: 1px solid var(--border-strong); padding: 20px; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
 body.has-summary-bar .proto { bottom: 144px; }
 .proto h2 { font-size: 15px; font-weight: 500; }
 .proto h3 { font-size: 12px; color: var(--text-2); font-weight: 400; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .08em; }
@@ -642,7 +642,7 @@ body.has-summary-bar .toast { bottom: 96px; }
 .concept-note { font-size: 12px; color: var(--text-2); }
 .mt-4 { margin-top: 4px; }
 @media (max-width: 1023px) {
-  .proto-btn { right: 12px; bottom: 12px; height: 36px; padding: 0 12px; font-size: 12px; }
+  .proto-btn { left: auto; right: 12px; bottom: 12px; height: 36px; padding: 0 12px; font-size: 12px; }
   body.has-summary-bar .proto-btn { bottom: 84px; }
   .proto { right: 12px; left: 12px; width: auto; bottom: 56px; }
 }

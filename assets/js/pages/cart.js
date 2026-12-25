@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, card, alertBox, overlay, toast, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, SHIP_COUNTRIES, card, alertBox, overlay, toast, CONDITION } = window.RF;
   const root = $("#cart-root");
 
   function itemState(id) {
@@ -58,7 +58,7 @@
       <div class="chips mt-8" role="radiogroup" aria-labelledby="dc-country-l">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${d.country === c}" data-ship="${c}">${c}</button>`).join("")}</div>
       <p class="body-sm mt-12"><strong style="font-weight:500">Crate shipping · ${eur(ship)}</strong><br><span class="t2">${qs[0].days} · crated and fully insured in transit</span></p>
       <label class="check mt-8"><input type="checkbox" data-white ${d.white ? "checked" : ""}><span><strong style="font-weight:500">White-glove · +${eur(wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away. Worth it for heavy chairs and sideboards.</span></span></label>
-      ${qs[0].customs ? `<p class="caption mt-8">${icon("info", "icon icon--sm")} Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}
+      ${qs[0].customs ? `<p class="caption mt-8">${icon("info", "icon icon--sm")} Swiss import VAT (8.1%) is charged on delivery and is not included. No customs duty on furniture and lighting.</p>` : ""}
       <p class="caption t2 mt-8">Tariffs calculated from the crate weight (${items.map(p => p.kg + " kg").join(", ")}). Free collection from Valencia: choose it at checkout. Other countries: <a href="contact.html">contact us</a> for a quote.</p>
     </section>`;
   }
@@ -82,11 +82,11 @@
         ${off ? `<div class="summary__row summary__row--offer ${kind === "first" ? "is-pending" : ""}"><dt>${kind === "first" ? "Welcome offer · −20%" : "Subscriber offer · −15%"}</dt><dd>−${eur(off)}</dd></div>` : ""}
         <div class="summary__row"><dt>Crate shipping · ${esc(d.country)}</dt><dd>${eur(ship)}</dd></div>
         ${wg ? `<div class="summary__row"><dt>White-glove</dt><dd>${eur(wg)}</dd></div>` : ""}
-        ${qs[0].customs ? `<div class="summary__row"><dt>Swiss import VAT and duties</dt><dd>On delivery</dd></div>` : ""}
+        ${qs[0].customs ? `<div class="summary__row"><dt>Swiss import VAT, on delivery</dt><dd>About&nbsp;${eur(swissVat(total))}</dd></div>` : ""}
         <div class="summary__row"><dt>VAT</dt><dd>Included</dd></div>
       </dl>
       <div class="summary__total"><span>Total</span><span class="price-lg">${eur(total)}</span></div>
-      <p class="summary__note">${off ? (kind === "first" ? `Welcome offer · 20% off, shown before payment. It applies if your email has no completed order with us; we check it at the Contact step. Without it the total is ${eur(total + off)}. Offers are never combined.` : `Subscriber offer · 15% off: you have ordered before, and your active newsletter subscription gives 15% on one eligible purchase. Offers are never combined.`) : "No hidden costs: this total is what you pay at checkout, before any customs outside the EU."}</p>
+      <p class="summary__note">${off ? (kind === "first" ? `Welcome offer · 20% off, shown before payment. It applies if your email has no completed order with us; we check it at the Contact step. Without it the total is ${eur(total + off)}. Offers are never combined.` : `Subscriber offer · 15% off: you have ordered before, and your active newsletter subscription gives 15% on one eligible purchase. Offers are never combined.`) : "No hidden costs: this total is what you pay at checkout, before any import VAT outside the EU."}</p>
     </section>` };
   }
 

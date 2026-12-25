@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, OFFER_RATE, SUB_RATE, card, alertBox, toast, validate, setError, isEmail, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, OFFER_RATE, SUB_RATE, card, alertBox, toast, validate, setError, isEmail, CONDITION } = window.RF;
   const main = $("#co-main"), side = $("#co-side"), bar = $("#co-bar");
   const KEY = "rf_checkout_v1";
   const STEPS = ["contact", "delivery", "payment", "review"];
@@ -58,7 +58,7 @@
     else {
       del = q.price; rows.push([`Crate shipping · ${c}`, eur(q.price)]);
       if (co.delivery.white) { del += q.wg; rows.push(["White-glove", eur(q.wg)]); }
-      if (q.customs) rows.push(["Swiss import VAT and duties", "On delivery"]);
+      if (q.customs) rows.push(["Swiss import VAT, on delivery", `About&nbsp;${eur(swissVat(p.price - off + del))}`]);
     }
     const total = p.price - off + del;
     return { p, oi, off, del, q, rows, delKnown, total, totalText: delKnown ? eur(total) : `${eur(total)} + delivery` };
@@ -149,7 +149,7 @@
       <div class="mt-24" role="radiogroup" aria-labelledby="dm-title">
         <div class="radio-card" role="radio" tabindex="${d.method === "ship" ? 0 : -1}" aria-checked="${d.method === "ship"}" data-method="ship"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Crate shipping</span><span class="radio-card__price">${m.q ? eur(m.q.price) : "Quote by email"}</span></div>
           <p class="radio-card__body">${m.q ? `Crated and fully insured in transit. ${esc(d.country)}: ${m.q.days}. We call the day before to agree a time.` : "We deliver to Spain, France, Germany and Switzerland. For other countries we send a quote by email."}</p></div>
-        ${d.method === "ship" && m.q ? `<div class="radio-card__extra" style="margin:12px 0 0 0;padding:0 20px"><label class="check"><input type="checkbox" id="d-white" ${d.white ? "checked" : ""}><span><strong style="font-weight:500">Add white-glove · +${eur(m.q.wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away.</span></span></label>${m.q.customs ? `<p class="caption mt-8">Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}</div>` : ""}
+        ${d.method === "ship" && m.q ? `<div class="radio-card__extra" style="margin:12px 0 0 0;padding:0 20px"><label class="check"><input type="checkbox" id="d-white" ${d.white ? "checked" : ""}><span><strong style="font-weight:500">Add white-glove · +${eur(m.q.wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away.</span></span></label>${m.q.customs ? `<p class="caption mt-8">Swiss import VAT (8.1%) is charged on delivery and is not included. No customs duty on furniture and lighting.</p>` : ""}</div>` : ""}
         <div class="radio-card mt-16" role="radio" tabindex="${d.method === "collect" ? 0 : -1}" aria-checked="${d.method === "collect"}" data-method="collect"><div class="radio-card__head"><span class="radio-card__dot"></span><span class="radio-card__title">Collect from the warehouse</span><span class="radio-card__price">Free</span></div>
           <p class="radio-card__body">By appointment in Valencia (concept address). We wrap the piece for your car.</p></div>
       </div>
@@ -366,7 +366,7 @@
     const o = {
       ref: `R&F-ORD-${p.ref.split("-")[1]}-01`, first: co.contact.first, email: co.contact.email, method: co.payment.method, last4: co.payment.last4,
       collect: d.method === "collect",
-      delivery: d.method === "collect" ? "Collection from the Valencia warehouse, by appointment. Free." : `Crate shipping${d.white ? " with white-glove" : ""} to ${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}.<br>${m.q ? `Estimated ${m.q.days}. We call you the day before to agree a time.${m.q.customs ? " Swiss import VAT and duties are charged on delivery." : ""}` : "We email a delivery quote for your address."}`
+      delivery: d.method === "collect" ? "Collection from the Valencia warehouse, by appointment. Free." : `Crate shipping${d.white ? " with white-glove" : ""} to ${esc(d.street)}${d.apt ? ", " + esc(d.apt) : ""}, ${esc(d.postcode)} ${esc(d.city)}, ${esc(d.country)}.<br>${m.q ? `Estimated ${m.q.days}. We call you the day before to agree a time.${m.q.customs ? " Swiss import VAT is charged on delivery." : ""}` : "We email a delivery quote for your address."}`
     };
     const sideHTML = summaryHTML(true);
     s.orders.push({ ref: o.ref, id: p.id, total: m.total, at: Date.now() });

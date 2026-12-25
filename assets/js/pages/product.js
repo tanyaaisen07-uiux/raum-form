@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, qs, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, card, conditionBlock, alertBox, overlay, toast, validate, isEmail, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, qs, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, SHIP_COUNTRIES, card, conditionBlock, alertBox, overlay, toast, validate, isEmail, CONDITION } = window.RF;
   const root = $("#product-root");
   const p = byId(qs("id") || "lounge-chair-no-7");
   if (!p) {
@@ -48,7 +48,7 @@
     return `<p class="price-lg">${eur(p.price)}</p>
       ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the welcome offer · −20%" : "with your subscriber offer · −15%"}</p>
       <p class="caption t2 mt-4">${po.kind === "first" ? "Welcome offer for new customers (your email has no completed order with us), on eligible pieces like this one. We check it at checkout, before payment." : "Your newsletter offer: 15% on one eligible purchase while your subscription is active."} Offers are never combined; you always see which one applies and why.</p>` : ""}
-      <p class="caption t2 mt-4">Price includes VAT, not shown separately because the piece is second-hand (margin scheme). For delivery to Switzerland, Swiss import VAT and duties are extra and paid on delivery.</p>`;
+      <p class="caption t2 mt-4">Price includes VAT, not shown separately because the piece is second-hand (margin scheme). For delivery to Switzerland, Swiss import VAT (8.1%) is extra and paid on delivery.</p>`;
   }
 
   function actionsHTML(st) {
@@ -192,7 +192,9 @@
       <p class="caption t2" id="deliv-label">Delivery to</p>
       <div class="chips mt-12" role="radiogroup" aria-labelledby="deliv-label">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${country === c}" data-country="${c}">${c}</button>`).join("")}</div>
       <p class="body-sm mt-12" aria-live="polite"><strong style="font-weight:500">${eur(q.price)}</strong> · crate shipping · ${q.days}</p>
-      <p class="caption t2 mt-4">Optional white-glove: +${eur(q.wg)} for carrying in, unpacking and taking the crate away. Choose it in the cart.${q.customs ? " Swiss import VAT and duties are charged on delivery and not included." : ""}</p>
+      <p class="caption t2 mt-4">Optional white-glove: +${eur(q.wg)} for carrying in, unpacking and taking the crate away. Choose it in the cart.</p>
+      ${q.customs && p.price ? `<p class="body-sm mt-12"><strong style="font-weight:500">About ${eur(p.price + q.price + swissVat(p.price + q.price))}</strong> · estimated total delivered to Switzerland</p>
+      <p class="caption t2 mt-4">${eur(p.price)} for the piece, ${eur(q.price)} shipping and about ${eur(swissVat(p.price + q.price))} Swiss import VAT (8.1%), paid on delivery. No customs duty on furniture and lighting. ${p.offer ? "Before any offer. " : ""}Swiss customs sets the final VAT amount.</p>` : ""}
       <p class="caption t2 mt-8">Tariffs based on the crate (${p.kg} kg). Fully insured in transit, up to the full order value. Signing for delivery does not end your cover: you have 48 hours to open the crate, inspect the piece and send us photos of any damage. Free collection from Valencia. Other destinations: <a href="contact.html">contact us</a> for a quote.</p>
       <p class="caption t2 mt-8">Changed your mind? You have 14 days from delivery to return the piece, including from Switzerland. Return shipping is on you. <a href="about.html#faq-delivery">Delivery and returns</a></p>
     </div>`;

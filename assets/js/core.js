@@ -140,6 +140,9 @@
     Switzerland: { base: 220, perKg: 5, days: "12 to 16 business days", wg: 140, customs: true }
   };
   const SHIP_COUNTRIES = Object.keys(SHIP);
+  /** Swiss import VAT: 8.1% on the price plus delivery. No customs duty on furniture since 1 Jan 2024. Estimate only. */
+  const SWISS_VAT = 0.081;
+  const swissVat = (base) => Math.round(base * SWISS_VAT);
   function shipQuote(p, country) {
     const t = SHIP[country]; if (!t || !p) return null;
     return { price: Math.round((t.base + t.perKg * (p.kg || 30)) / 5) * 5, days: t.days, wg: t.wg, customs: !!t.customs };
@@ -444,5 +447,5 @@
   setInterval(() => { if (checkExpiry()) document.dispatchEvent(new CustomEvent("rf:sim")); }, 15000);
   window.addEventListener("storage", (e) => { if (e.key === KEY) location.reload(); });
 
-  window.RF = { $, $$, esc, eur, qs, byId, icon, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, OFFER_RATE, SUB_RATE, card, conditionBlock, alertBox, overlay, toast, validate, setError, isEmail, products, designers, CONDITION, page, reveal };
+  window.RF = { $, $$, esc, eur, qs, byId, icon, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, SHIP_COUNTRIES, OFFER_RATE, SUB_RATE, card, conditionBlock, alertBox, overlay, toast, validate, setError, isEmail, products, designers, CONDITION, page, reveal };
 })();
