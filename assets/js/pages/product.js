@@ -48,7 +48,8 @@
     return `<p class="price-lg">${eur(p.price)}</p>
       ${off && st !== "reserved" ? `<p class="body-sm accent mt-4"><strong style="font-weight:500">${eur(p.price - off)}</strong> &nbsp;${po.kind === "first" ? "with the welcome offer · −20%" : "with your subscriber offer · −15%"}</p>
       <p class="caption t2 mt-4">${po.kind === "first" ? "Welcome offer for new customers (your email has no completed order with us), on eligible pieces like this one. We check it at checkout, before payment." : "Your newsletter offer: 15% on one eligible purchase while your subscription is active."} Offers are never combined; you always see which one applies and why.</p>` : ""}
-      <p class="caption t2 mt-4">Price includes VAT, not shown separately because the piece is second-hand (margin scheme). For delivery to Switzerland, Swiss import VAT (8.1%) is extra and paid on delivery.</p>`;
+      <p class="caption t2 mt-4">Price includes VAT, not shown separately because the piece is second-hand (margin scheme). For delivery to Switzerland, Swiss import VAT (8.1%) is extra and paid on delivery.</p>
+      <p class="caption mt-8">Choose your delivery country below to see the estimated total.</p>`;
   }
 
   function actionsHTML(st) {
@@ -83,6 +84,7 @@
         ${noEnquire ? "" : `<button type="button" class="more-info__item" data-act="enquire"><strong>Ask a specialist</strong><span class="t2">Questions about condition, history or fit. Reply within one working day.${canReserve ? " To keep the piece while you wait, reserve it free for 48 hours." : ""}</span></button>`}
         <button type="button" class="more-info__item" data-act="video"><strong>Request a video viewing</strong><span class="t2">A live call from the warehouse, about 15 minutes, free.</span></button>
         <button type="button" class="more-info__item" data-act="share"><strong>Share with your designer</strong><span class="t2">Send this piece to your interior designer or partner.</span></button>
+        <a class="more-info__item" href="about.html#faq"><strong>Read the FAQ</strong><span class="t2">Authenticity, damage in transit and returns.</span></a>
       </div></details>`;
   }
 
@@ -193,10 +195,12 @@
       <div class="chips mt-12" role="radiogroup" aria-labelledby="deliv-label">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${country === c}" data-country="${c}">${c}</button>`).join("")}</div>
       ${q ? `<p class="body-sm mt-12" aria-live="polite"><strong style="font-weight:500">${eur(q.price)}</strong> · crate shipping · ${q.days}</p>
       <p class="caption t2 mt-4">Optional white-glove: +${eur(q.wg)} for carrying in, unpacking and taking the crate away. Choose it in the cart.</p>` : `<p class="body-sm mt-12" aria-live="polite">We deliver across Europe. <a href="contact.html">Contact us for a quote</a>.</p>`}
-      ${!q || !q.customs ? `<p class="caption t2 mt-4">${q ? EU_RULE : OTHER_RULE}</p>` : ""}
+      ${q && !q.customs && p.price ? `<p class="body-sm mt-12"><strong style="font-weight:500">${eur(p.price + q.price)}</strong> · total delivered to ${country}</p>` : ""}
+      ${!q || !q.customs ? `<p class="caption t2 mt-4">${q && p.price ? `${eur(p.price)} for the piece and ${eur(q.price)} shipping. ${p.offer ? "Before any offer. " : ""}` : ""}${q ? EU_RULE : OTHER_RULE}</p>` : ""}
       ${q && q.customs && p.price ? `<p class="body-sm mt-12"><strong style="font-weight:500">About ${eur(p.price + q.price + swissVat(p.price + q.price))}</strong> · estimated total delivered to Switzerland</p>
       <p class="caption t2 mt-4">${eur(p.price)} for the piece, ${eur(q.price)} shipping and about ${eur(swissVat(p.price + q.price))} Swiss import VAT (8.1%), paid on delivery. No customs duty on furniture and lighting. ${p.offer ? "Before any offer. " : ""}Swiss customs sets the final VAT amount.</p>` : ""}
-      <p class="caption t2 mt-8">${q ? `Tariffs based on the crate (${p.kg} kg). ` : ""}Fully insured in transit, up to the full order value. Signing for delivery does not end your cover: you have 48 hours to open the crate, inspect the piece and send us photos of any damage. Free collection from Valencia.</p>
+      <p class="caption t2 mt-8">${q ? `Tariffs based on the crate (${p.kg} kg). ` : ""}Fully insured in transit, up to the full order value. Free collection from Valencia.</p>
+      <p class="caption mt-8"><strong style="font-weight:500">48-hour inspection window.</strong> Signing for delivery does not end your cover: you have 48 hours to open the crate, inspect the piece and send us photos of any damage.</p>
       <p class="caption t2 mt-8">Changed your mind? You have 14 days from delivery to return the piece, including from Switzerland. Return shipping is on you. <a href="about.html#faq-delivery">Delivery and returns</a></p>
     </div>`;
   }
