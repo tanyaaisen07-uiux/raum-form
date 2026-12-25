@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, SHIP_COUNTRIES, card, alertBox, overlay, toast, CONDITION } = window.RF;
+  const { $, $$, esc, eur, icon, byId, products, store, statusOf, fmtLeft, offerFor, previewOffer, shipQuote, swissVat, EU_RULE, OTHER_RULE, SHIP_COUNTRIES, card, alertBox, overlay, toast, CONDITION } = window.RF;
   const root = $("#cart-root");
 
   function itemState(id) {
@@ -51,15 +51,16 @@
   function deliveryBox(items) {
     const d = store.state.delivery;
     const qs = items.map(p => shipQuote(p, d.country));
-    const ship = qs.reduce((a, q) => a + q.price, 0), wg = qs.reduce((a, q) => a + q.wg, 0);
+    const known = !!qs[0];
+    const ship = known ? qs.reduce((a, q) => a + q.price, 0) : 0, wg = known ? qs.reduce((a, q) => a + q.wg, 0) : 0;
     return `<section class="summary deliv-calc" aria-labelledby="dc-title">
       <h2 class="h4" id="dc-title">Delivery in a wooden crate</h2>
       <p class="caption t2 mt-4" id="dc-country-l">Ship to</p>
       <div class="chips mt-8" role="radiogroup" aria-labelledby="dc-country-l">${SHIP_COUNTRIES.map(c => `<button type="button" class="chip" role="radio" aria-checked="${d.country === c}" data-ship="${c}">${c}</button>`).join("")}</div>
-      <p class="body-sm mt-12"><strong style="font-weight:500">Crate shipping · ${eur(ship)}</strong><br><span class="t2">${qs[0].days} · crated and fully insured in transit</span></p>
-      <label class="check mt-8"><input type="checkbox" data-white ${d.white ? "checked" : ""}><span><strong style="font-weight:500">White-glove · +${eur(wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away. Worth it for heavy chairs and sideboards.</span></span></label>
-      ${qs[0].customs ? `<p class="caption mt-8">${icon("info", "icon icon--sm")} Swiss import VAT and duties are charged on delivery and are not included.</p>` : ""}
-      <p class="caption t2 mt-8">Tariffs calculated from the crate weight (${items.map(p => p.kg + " kg").join(", ")}). Free collection from Valencia: choose it at checkout. Other countries: <a href="contact.html">contact us</a> for a quote.</p>
+      ${known ? `<p class="body-sm mt-12"><strong style="font-weight:500">Crate shipping · ${eur(ship)}</strong><br><span class="t2">${qs[0].days} · crated and fully insured in transit</span></p>
+      <label class="check mt-8"><input type="checkbox" data-white ${d.white ? "checked" : ""}><span><strong style="font-weight:500">White-glove · +${eur(wg)}</strong><br><span class="caption t2">Carried into the room you choose, unpacked and placed; we take the crate away. Worth it for heavy chairs and sideboards.</span></span></label>` : `<p class="body-sm mt-12">We deliver across Europe. <a href="contact.html">Contact us for a quote</a>.</p>`}
+      ${known && qs[0].customs ? `<p class="caption mt-8">${icon("info", "icon icon--sm")} Swiss import VAT (8.1%) is charged on delivery and is not included. No customs duty on furniture and lighting.</p>` : `<p class="caption t2 mt-8">${known ? EU_RULE : OTHER_RULE}</p>`}
+      <p class="caption t2 mt-8">${known ? `Tariffs calculated from the crate weight (${items.map(p => p.kg + " kg").join(", ")}). ` : ""}Free collection from Valencia: choose it at checkout.</p>
     </section>`;
   }
 
@@ -71,22 +72,24 @@
     const off = offs.reduce((a, o) => a + o.v, 0);
     const kind = (offs.find(o => o.v) || {}).po?.kind;
     const qs = items.map(p => shipQuote(p, d.country));
-    const ship = qs.reduce((a, q) => a + q.price, 0), wg = d.white ? qs.reduce((a, q) => a + q.wg, 0) : 0;
+    const known = !!qs[0];
+    const ship = known ? qs.reduce((a, q) => a + q.price, 0) : 0, wg = known && d.white ? qs.reduce((a, q) => a + q.wg, 0) : 0;
     const total = sub - off + ship + wg;
-    return { sub, off, total, html: `<section class="summary" aria-labelledby="sum-title">
+    const totalText = known ? eur(total) : `${eur(total)} + delivery`;
+    return { sub, off, total, totalText, html: `<section class="summary" aria-labelledby="sum-title">
       <h2 class="h3" id="sum-title">Your order</h2>
       ${items.map((p, i) => `<div class="summary__piece"><img src="${p.card}" alt=""><div><p class="meta t2">${esc(p.ref)} · ${esc(p.designer)}</p><p class="body-sm">${esc(p.title)}</p>
         <p class="caption">${offs[i].v ? `<span class="strike t2">${eur(p.price)}</span> <span class="accent">${eur(p.price - offs[i].v)}</span>` : eur(p.price)}</p></div></div>`).join("")}
       <dl class="summary__rows">
         <div class="summary__row"><dt>Subtotal</dt><dd>${eur(sub)}</dd></div>
         ${off ? `<div class="summary__row summary__row--offer ${kind === "first" ? "is-pending" : ""}"><dt>${kind === "first" ? "Welcome offer · −20%" : "Subscriber offer · −15%"}</dt><dd>−${eur(off)}</dd></div>` : ""}
-        <div class="summary__row"><dt>Crate shipping · ${esc(d.country)}</dt><dd>${eur(ship)}</dd></div>
+        <div class="summary__row"><dt>${known ? "Crate shipping" : "Delivery"} · ${esc(d.country)}</dt><dd>${known ? eur(ship) : "Quote by email"}</dd></div>
         ${wg ? `<div class="summary__row"><dt>White-glove</dt><dd>${eur(wg)}</dd></div>` : ""}
-        ${qs[0].customs ? `<div class="summary__row"><dt>Swiss import VAT and duties</dt><dd>On delivery</dd></div>` : ""}
+        ${known && qs[0].customs ? `<div class="summary__row"><dt>Swiss import VAT, on delivery</dt><dd>About&nbsp;${eur(swissVat(total))}</dd></div>` : ""}
         <div class="summary__row"><dt>VAT</dt><dd>Included</dd></div>
       </dl>
-      <div class="summary__total"><span>Total</span><span class="price-lg">${eur(total)}</span></div>
-      <p class="summary__note">${off ? (kind === "first" ? `Welcome offer · 20% off, shown before payment. It applies if your email has no completed order with us; we check it at the Contact step. Without it the total is ${eur(total + off)}. Offers are never combined.` : `Subscriber offer · 15% off: you have ordered before, and your active newsletter subscription gives 15% on one eligible purchase. Offers are never combined.`) : "No hidden costs: this total is what you pay at checkout, before any customs outside the EU."}</p>
+      <div class="summary__total"><span>Total</span><span class="price-lg">${totalText}</span></div>
+      <p class="summary__note">${off ? (kind === "first" ? `Welcome offer · 20% off, shown before payment. It applies if your email has no completed order with us; we check it at the Contact step. Without it the total is ${eur(total + off)}${known ? "" : " + delivery"}. Offers are never combined.` : `Subscriber offer · 15% off: you have ordered before, and your active newsletter subscription gives 15% on one eligible purchase. Offers are never combined.`) : !known ? "Delivery is not in this total yet: we send you a quote before you pay." : "No hidden costs: this total is what you pay at checkout, before any import VAT outside the EU."}</p>
     </section>` };
   }
 
@@ -125,7 +128,7 @@
           : `<button class="btn btn--primary btn--block" disabled aria-describedby="co-note">Proceed to checkout</button><p class="caption t2" id="co-note">${purchasable.length ? "Reserve the piece to continue. It's free and holds it for 48 hours." : "Remove unavailable pieces to continue."}</p>`}
       </div>
     </div>
-    ${sm ? `<div class="summary-bar"><div><p class="caption t2">Total</p><p class="price">${eur(sm.total)}</p></div>${canCheckout ? `<a class="btn btn--primary" href="checkout.html">Checkout</a>` : `<button class="btn btn--primary" disabled>Reserve to continue</button>`}</div>` : ""}`;
+    ${sm ? `<div class="summary-bar"><div><p class="caption t2">Total</p><p class="price">${sm.totalText}</p></div>${canCheckout ? `<a class="btn btn--primary" href="checkout.html">Checkout</a>` : `<button class="btn btn--primary" disabled>Reserve to continue</button>`}</div>` : ""}`;
     if (sm) document.body.classList.add("has-summary-bar");
   }
 
